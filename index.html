@@ -1,0 +1,741 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>kjk의 경기규칙 IFAB Q&A</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        /* For Webkit browsers like Chrome, Safari */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1e293b; /* slate-800 */
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #06b6d4; /* cyan-500 */
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #0891b2; /* cyan-600 */
+        }
+        /* Custom gradient text */
+        .text-gradient {
+            background: linear-gradient(to right, #22d3ee, #a78bfa);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-gray-200 font-sans antialiased">
+
+    <div id="dashboard-container" class="min-h-screen flex flex-col">
+        <!-- Header -->
+        <header class="bg-slate-800/50 backdrop-blur-sm sticky top-0 z-10 border-b border-cyan-500/20 shadow-lg">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-4">
+                <div class="flex flex-col sm:flex-row justify-between items-center">
+                    <div>
+                        <h1 class="text-2xl md:text-3xl font-bold text-gradient tracking-wider">kjk의 경기규칙 IFAB Q&A ⚽</h1>
+                        <h2 class="text-lg md:text-xl text-cyan-400 mt-1">12조 징계조치 (Law 12 Disciplinary Action)</h2>
+                    </div>
+                    <div class="mt-2 sm:mt-0 text-center sm:text-right">
+                        <p class="text-sm text-gray-400">미래의 국제 심판을 위한 학습 대시보드 🚀</p>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="flex-grow container mx-auto px-4 sm:px-6 lg:px-8 py-8">
+            <div id="qa-grid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6">
+                <!-- Q&A Cards will be dynamically inserted here by JavaScript -->
+            </div>
+        </main>
+
+        <!-- Footer -->
+        <footer class="bg-slate-800/50 border-t border-cyan-500/20 mt-8 py-4">
+            <div class="container mx-auto px-4 sm:px-6 lg:px-8 text-center text-gray-400 text-sm">
+                <p>내용의 출처는 "IFAB의 Q&A"입니다.</p>
+                <p>&copy; 2024 Educational Content Dashboard. All Rights Reserved.</p>
+            </div>
+        </footer>
+    </div>
+
+<script>
+const qaData = [
+    {
+        id: 1,
+        title: "골키퍼 방출 방해",
+        question_en: "After the goalkeeper has caught the ball inside their penalty area, an opposing attacker quickly moves into the goalkeeper’s path and deliberately slows down the start of a potential counter-attack. What is the correct decision if the attacker does not touch the goalkeeper or the ball?",
+        answer_en: "Unless the advantage can be applied, play is stopped and restarted with an indirect free kick for preventing the goalkeeper from releasing the ball from their hands. The attacker is cautioned (yellow card) if their offence is considered by the referee to be persistent (repeated), reckless, or it stops/interferes with a promising attack.",
+        question_ko: "골키퍼가 자신의 페널티 에어리어 안에서 볼을 잡은 후, 상대 공격수가 빠르게 골키퍼의 경로로 이동하여 잠재적인 역습의 시작을 의도적으로 지연시켰습니다. 만약 공격수가 골키퍼나 볼을 터치하지 않았다면 올바른 판정은 무엇입니까?",
+        answer_ko: "어드밴티지를 적용할 수 없는 한, 플레이를 중단하고 골키퍼가 손에서 볼을 방출하는 것을 방해한 것에 대해 간접 프리킥으로 재개합니다. 주심은 공격수의 반칙이 지속적(반복적)이거나 무모하다고 판단되는 경우, 또는 유망한 공격을 저지하거나 방해하는 경우 해당 선수에게 경고(옐로카드)를 줍니다.",
+        key_point: "경기규칙 제12조 2항에 따라, 골키퍼가 손으로 볼을 방출하는 것을 방해하는 행위는 간접 프리킥으로 처벌됩니다."
+    },
+    {
+        id: 2,
+        title: "반칙의 경중 판단 - DOGSO vs 무모한 반칙",
+        question_en: "A defender recklessly tackles an attacker outside the penalty area and this foul denies the opponent an obvious goal-scoring opportunity (DOGSO). What is the correct decision if the advantage is not applied?",
+        answer_en: "The referee stops play and awards a direct free kick. When two offences are committed at the same time, the more serious offence is punished, so the defender receives a red card for the DOGSO offence rather than a yellow card for the reckless foul.",
+        question_ko: "수비수가 페널티 에어리어 밖에서 공격수에게 무모한 태클을 했으며, 이 파울은 상대의 명백한 득점 기회(DOGSO)를 저지했습니다. 어드밴티지가 적용되지 않았다면 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 플레이를 중단시키고 직접 프리킥을 부여합니다. 두 가지 반칙이 동시에 발생했을 때에는 더 심한 반칙을 처벌해야 하므로, 수비수는 무모한 파울에 따른 경고(옐로카드) 대신 DOGSO 반칙에 따른 퇴장(레드카드) 조치를 받습니다.",
+        key_point: "경기규칙 제5조 3항에 따라 동시에 여러 반칙이 일어나면 처벌, 플레이 재개 등을 고려해 더 심한 반칙으로 처벌합니다."
+    },
+    {
+        id: 3,
+        title: "유망한 공격 저지 및 재개 지연",
+        question_en: "A defender from Team A stops a promising attack (SPA) by pulling an opponent’s shirt. After the referee whistles to stop play for a free kick to Team B, but before the disciplinary sanction procedure has started, another player from Team A picks up the ball and holds it to prevent the free kick from being taken quickly. What is the referee’s decision?",
+        answer_en: "Both players are cautioned (shown a yellow card): • the defender for unsporting behaviour (SPA offence) • their team-mate for delaying the restart of play. Play is restarted with a direct free kick from the position of the pulling offence.",
+        question_ko: "A팀 수비수가 상대의 셔츠를 잡아당겨 유망한 공격(SPA)을 저지했습니다. 주심이 B팀에게 프리킥을 주기 위해 휘슬을 불어 플레이를 중단시킨 후, 징계 절차가 시작되기 전에 A팀의 다른 선수가 볼을 집어 들어 프리킥이 빠르게 실시되는 것을 방해했습니다. 주심의 판정은 무엇입니까?",
+        answer_ko: "두 선수 모두에게 경고(옐로카드)를 줍니다: • 수비수는 반스포츠적 행위(SPA 반칙)로 경고 • 동료 선수는 플레이 재개 지연으로 경고. 플레이는 셔츠를 잡아당기는 반칙이 일어난 지점에서 직접 프리킥으로 재개합니다.",
+        key_point: "경기규칙 제12조 3항에 따라 유망한 공격을 저지하거나 플레이 재개를 지연시키는 행위는 모두 경고 대상입니다."
+    },
+    {
+        id: 4,
+        title: "볼과 상관없는 지역에서의 신체 반칙",
+        question_en: "A defender starts an argument with an attacker and pushes the opponent outside the penalty area while the ball is in play in the middle of the field. What is the referee’s decision?",
+        answer_en: "The referee may stop play and award a direct free kick for the attacker’s team where the pushing offence occurred, even though it was away from the ball and did not have any impact on play. Depending on the force used, the defender is: • cautioned (yellow card) for unsporting behaviour – if the offence was reckless • sent off (red card) for violent conduct – if excessive force or brutality was used",
+        question_ko: "필드 중앙에서 볼이 인플레이 상황인 동안, 수비수가 공격수와 언쟁을 시작하여 페널티 에어리어 밖에서 상대를 밀쳤습니다. 주심의 판정은 무엇입니까?",
+        answer_ko: "주심은 플레이를 중단시키고 밀치는 반칙이 발생한 지점에서 공격팀에게 직접 프리킥을 부여할 수 있습니다. 이는 볼과 떨어진 곳에서 발생하여 플레이에 영향이 없었더라도 마찬가지입니다. 사용된 힘에 따라 수비수는 다음과 같이 처벌됩니다: • 반칙이 무모했다면 반스포츠적 행위로 경고(옐로카드) • 과도한 힘이나 잔인함이 사용되었다면 난폭한 행위로 퇴장(레드카드)",
+        key_point: "경기규칙 제12조 1항에 따라 조심성 없거나 무모하게, 또는 과도한 힘을 사용하여 상대를 밀치는 행위는 직접 프리킥으로 처벌됩니다."
+    },
+    {
+        id: 5,
+        title: "징계 절차 중 빠른 프리킥 실시",
+        question_en: "Team A is awarded a free kick for a reckless foul in the middle of the field of play. While the referee is approaching the offending Team B player and taking the yellow card out of their pocket, a Team A player takes the free kick and passes the ball to a team-mate who is in a promising attack situation. What is the correct decision?",
+        answer_en: "The free kick must be retaken by Team A because the referee had already started the disciplinary sanction procedure and distracted the players of Team B, so they could not defend Team A’s attack.",
+        question_ko: "필드 중앙에서 발생한 무모한 반칙으로 A팀이 프리킥을 얻었습니다. 주심이 반칙을 범한 B팀 선수에게 다가가 주머니에서 옐로카드를 꺼내는 동안, A팀 선수가 프리킥을 실시하여 유망한 공격 상황에 있는 동료에게 볼을 패스했습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심이 이미 징계 절차를 시작했고 이로 인해 B팀 선수들이 A팀의 공격을 방어하지 못하도록 주의를 분산시켰으므로, A팀이 프리킥을 다시 실시해야 합니다.",
+        key_point: "경기규칙 제12조 3항 '카드를 주기 위한 플레이 재개 지연' 원칙에 따라, 주심이 징계 절차를 이미 시작했다면 플레이는 징계가 내려질 때까지 재개되어서는 안 됩니다."
+    },
+    {
+        id: 6,
+        title: "경기장 밖에서 발생한 무모한 태클",
+        question_en: "A player recklessly tackles an opponent while challenging for the ball, which is on the touchline. What is the referee’s decision if contact with the opponent’s leg occurs outside the field of play, but the ball has not left the field?",
+        answer_en: "The player is cautioned (yellow card) for unsporting behaviour. The reckless tackle was committed off the field of play when the ball was in play, therefore, play is restarted with a direct free kick on the touchline nearest to where the offence occurred.",
+        question_ko: "선수가 터치라인 위에 있는 볼에 도전하는 과정에서 상대에게 무모한 태클을 했습니다. 상대 다리와의 접촉은 경기장 밖에서 일어났으나 볼이 경기장을 벗어나지 않았다면 주심의 판정은 무엇입니까?",
+        answer_ko: "해당 선수는 반스포츠적 행위로 경고(옐로카드)를 받습니다. 볼이 인플레이 상황일 때 경기장 밖에서 무모한 태클이 발생했으므로, 플레이는 반칙이 일어난 곳에서 가장 가까운 터치라인 상의 지점에서 직접 프리킥으로 재개합니다.",
+        key_point: "경기규칙 제14조 5항에 따라 선수가 경기장 밖에서 상대 선수에게 반칙을 범하면 반칙이 발생한 곳에서 가장 가까운 경계선에서 직접 프리킥으로 재개합니다."
+    },
+    {
+        id: 7,
+        title: "골킥 시 골키퍼의 두 번째 터치 및 득점",
+        question_en: "While taking a goal kick, the goalkeeper kicks the ball only a few metres. As an opponent then enters the penalty area and runs towards the ball, the goalkeeper kicks the ball again (before it has touched any other player). This second touch prevents the opponent from gaining control of the ball, denying them an obvious goal-scoring opportunity; however, the ball rebounds off the opponent’s leg and goes into the goal. What is the correct decision?",
+        answer_en: "The referee applies the advantage and awards a goal. The goalkeeper is cautioned (yellow card) but is not sent off because the obvious goal-scoring opportunity was restored.",
+        question_ko: "골킥을 실시하는 동안 골키퍼가 볼을 겨우 몇 미터만 찼습니다. 상대 선수가 페널티 에어리어로 들어와 볼을 향해 달려들자, 골키퍼는 (다른 선수에게 터치되기 전에) 볼을 다시 찼습니다. 이 두 번째 터치는 상대 선수가 볼을 컨트롤하는 것을 막아 명백한 득점 기회를 저지했습니다. 그러나 볼은 상대 선수의 다리에 맞고 굴절되어 골문 안으로 들어갔습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 어드밴티지를 적용하여 득점을 인정합니다. 명백한 득점 기회가 복구되었으므로 골키퍼는 퇴장당하지 않으나 경고(옐로카드) 조치를 받습니다.",
+        key_point: "경기규칙 제12조 3항에 따라 DOGSO 반칙 후 어드밴티지가 적용되어 득점이 되었다면, 해당 선수는 퇴장 대신 경고를 받습니다."
+    },
+    {
+        id: 8,
+        title: "아웃 오브 플레이 시 발생한 신체 반칙",
+        question_en: "An attacker (Team A) and a defender (Team B) are chasing the ball, which was last touched by the attacking team and is about to leave the field of play over the goal line. After the ball has wholly passed over the goal line, the defender recklessly pushes the attacker inside Team B’s penalty area. What is the correct decision?",
+        answer_en: "The defender is cautioned (yellow card) for unsporting behaviour. A penalty kick cannot be awarded because the reckless pushing offence occurred when the ball was not in play. Therefore, play is restarted with a goal kick to Team B.",
+        question_ko: "공격수(A팀)와 수비수(B팀)가 볼을 쫓고 있었으며, 볼은 공격팀에 의해 마지막으로 터치되어 골라인을 벗어나려던 참이었습니다. 볼 전체가 골라인을 완전히 넘어간 후, 수비수는 B팀의 페널티 에어리어 안에서 공격수를 무모하게 밀쳤습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "수비수는 반스포츠적 행위로 경고(옐로카드)를 받습니다. 무모하게 밀치는 반칙이 플레이 중단 상황에서 발생했으므로 페널티킥을 부여할 수 없습니다. 따라서 플레이는 이전 판정인 B팀의 골킥으로 재개합니다.",
+        key_point: "경기규칙 제12조에 명시된 대로 모든 직접, 간접 프리킥 및 페널티킥은 볼이 인플레이 상황에서 범한 반칙에 대해서만 주어집니다. 아웃 오브 플레이 상황의 반칙은 징계만 하고 이전 판정대로 재개합니다."
+    },
+    {
+        id: 9,
+        title: "페널티 에어리어 내 의도적 핸드볼",
+        question_en: "An attacking player deliberately uses their hand/arm to control the ball inside the opponents’ penalty area. What is the correct decision?",
+        answer_en: "The referee stops play and awards a direct free kick to the opposing team for a deliberate handball offence. A caution (yellow card) is not required, unless the referee judges that the player’s action was an attempt to score.",
+        question_ko: "공격수가 상대팀 페널티 에어리어 안에서 의도적으로 손이나 팔을 사용하여 볼을 컨트롤했습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 플레이를 중단시키고 의도적인 핸드볼 반칙에 대해 상대팀에게 직접 프리킥을 부여합니다. 주심이 해당 선수의 행위가 득점을 시도한 것이라고 판단하지 않는 한 경고(옐로카드)는 필요하지 않습니다.",
+        key_point: "경기규칙 제12조 1항에 따라 핸드볼 반칙은 직접 프리킥으로 처벌됩니다. 또한 득점을 위한 시도가 아닌 일반적인 핸드볼은 그 자체로 경고 대상은 아닙니다."
+    },
+    {
+        id: 10,
+        title: "연쇄적인 DOGSO 상황과 어드밴티지",
+        question_en: "A goalkeeper (Team A) leaves the penalty area and carelessly fouls an attacker (Team B), denying the opponent an obvious goal-scoring opportunity. The referee allows play to continue because another Team B player gains control of the ball and takes a shot. As the ball is heading towards the goal, a defender (Team A) deliberately moves their hand/arm towards the ball and prevents it from entering the goal. What decisions does the referee make?",
+        answer_en: "The referee awards a penalty kick to Team B. The defender is sent off (red card) for denying a goal by committing a deliberate handball offence. The goalkeeper is cautioned (yellow card) for unsporting behaviour but is not sent off because applying advantage restored the obvious goal-scoring opportunity.",
+        question_ko: "A팀 골키퍼가 페널티 에어리어 밖으로 나와 공격수(B팀)에게 조심성 없는 파울을 범해 명백한 득점 기회를 저지했습니다. 주심은 B팀의 다른 선수가 볼을 소유하여 슛을 했기 때문에 플레이를 계속하도록 허용했습니다. 볼이 골문으로 향하는 동안, A팀 수비수가 의도적으로 손이나 팔을 볼 쪽으로 움직여 볼이 골문 안으로 들어가는 것을 막았습니다. 주심은 어떤 판정들을 내립니까?",
+        answer_ko: "주심은 B팀에게 페널티킥을 부여합니다. 수비수는 의도적인 핸드볼 반칙으로 득점을 저지했으므로 퇴장(레드카드) 조치됩니다. 골키퍼는 반스포츠적 행위로 경고(옐로카드)를 받으나, 어드밴티지 적용으로 명백한 득점 기회가 복구되었으므로 퇴장당하지는 않습니다.",
+        key_point: "경기규칙 제12조 3항에 따라 의도적인 핸드볼로 득점을 저지하면 퇴장이며, 이전에 발생한 DOGSO 반칙에 대해 어드밴티지가 적용되었다면 해당 선수는 경고만 받습니다."
+    },
+    {
+        id: 11,
+        title: "경고 누적과 징계 보고",
+        question_en: "A player was cautioned (shown a yellow card, YC) for unsporting behaviour during the first half. During the second half, the same player stops a promising attack (SPA) by pulling an opponent’s shirt. After the referee whistles to stop play for a free kick, but before the disciplinary sanction procedure has started, the offender kicks the ball away to prevent the free kick from being taken quickly. What action does the referee take?",
+        answer_en: "The player is shown the yellow card only once, for the SPA offence. As this is their second YC in the match, the player is then shown a red card and sent off. The third YC, for the final cautionable offence (delaying the restart of play), is not shown; however, all three offences must be included by the referee in the post-match disciplinary report.",
+        question_ko: "어떤 선수가 전반전에 반스포츠적 행위로 경고(옐로카드, YC)를 받았습니다. 후반전에 이 선수는 상대의 셔츠를 잡아당겨 유망한 공격(SPA)을 저지했습니다. 주심이 프리킥을 위해 플레이를 중단시킨 후 징계 절차가 시작되기 전에, 반칙자가 프리킥이 빠르게 실시되는 것을 막기 위해 볼을 차버렸습니다. 주심은 어떤 조치를 취합니까?",
+        answer_ko: "주심은 해당 선수에게 SPA 반칙에 대해 한 번만 옐로카드를 보여줍니다. 이것이 경기 중 두 번째 경고이므로, 주심은 이어서 레드카드를 보여주고 퇴장시킵니다. 마지막 경고성 반칙(플레이 재개 지연)에 대한 세 번째 옐로카드는 보여주지 않으나, 주심은 경기 후 징계 보고서에 세 가지 반칙을 모두 포함시켜야 합니다.",
+        key_point: "경기규칙 제12조 3항에 따라 두 가지 다른 경고성 반칙이 발생한 경우 경고 두 장을 주어야 하며, 누적 시 퇴장 조치됩니다."
+    },
+    {
+        id: 12,
+        title: "경고 누적 퇴장과 프리킥 재개",
+        question_en: "A player (Team A) carelessly pushes an opponent (Team B) while the ball is in play. The ball then passes over the touchline, and the Team A player picks it up to take a throw-in; however, the match officials signal that play will be restarted with a direct free kick to Team B. In response, the offending Team A player furiously throws the ball on the ground and waves their arms to show disagreement. What is the referee’s decision if the player has already been cautioned during the match?",
+        answer_en: "The player is cautioned (yellow card) for a clear act of dissent by action and then sent off (red card), as this is their second caution in the match. Play is restarted with the free kick to Team B.",
+        question_ko: "볼이 인플레이 상황일 때 A팀 선수가 B팀 상대를 조심성 없이 밀쳤습니다. 그 후 볼이 터치라인을 넘어갔고, A팀 선수가 스로인을 하기 위해 볼을 집어 들었습니다. 그러나 심판진은 B팀의 직접 프리킥으로 플레이가 재개될 것임을 알렸습니다. 이에 대한 반응으로, 반칙을 범한 A팀 선수가 분노하며 볼을 바닥에 내동댕이치고 팔을 휘저으며 불만을 표시했습니다. 만약 해당 선수가 이미 경기 중 한 차례 경고를 받았다면 주심의 판정은 무엇입니까?",
+        answer_ko: "해당 선수는 행동으로 명백한 항의를 한 것에 대해 경고(옐로카드)를 받고, 경기 중 두 번째 경고이므로 퇴장(레드카드) 조치됩니다. 플레이는 B팀의 직접 프리킥으로 재개합니다.",
+        key_point: "경기규칙 제12조 3항에 따라 말이나 행동으로 항의하는 것은 경고 대상이며, 이미 경고가 있는 경우 퇴장당합니다. 재개는 원래의 반칙에 따른 직접 프리킥입니다."
+    },
+    {
+        id: 13,
+        title: "조심성 없는 태클과 어드밴티지 무산",
+        question_en: "A player from Team A is carelessly tackled by an opponent from Team B in the middle of the field. The referee allows play to continue because the fouled player quickly gets up and regains possession of the ball; however, another Team B player intervenes and immediately kicks the ball out of play for a throw-in on Team A’s half. What is the decision?",
+        answer_en: "The referee waited a few seconds to allow a possible advantage to develop. As Team A did not benefit from the decision to continue play, the referee returns to the original offence and awards a direct free kick to Team A from the position where the tackle occurred.",
+        question_ko: "필드 중앙에서 A팀 선수가 B팀 상대 선수로부터 조심성 없는 태클을 당했습니다. 주심은 파울을 당한 선수가 빠르게 일어나 볼 소유권을 다시 얻었기 때문에 플레이를 계속하도록 허용했습니다. 그러나 B팀의 다른 선수가 개입하여 즉시 볼을 걷어내 A팀 진영에서의 스로인 상황이 되었습니다. 판정은 무엇입니까?",
+        answer_ko: "주심은 어드밴티지가 전개될 수 있도록 몇 초간 기다렸습니다. A팀이 플레이를 계속한 결정으로부터 이득을 얻지 못했으므로, 주심은 원래의 반칙 상황으로 돌아가 태클이 발생한 지점에서 A팀에게 직접 프리킥을 부여합니다.",
+        key_point: "경기규칙 제5조 3항에 따라 주심은 기대했던 어드밴티지가 즉시 또는 몇 초 안에 이루어지지 않은 것이 확실하면 해당 반칙으로 처벌합니다."
+    },
+    {
+        id: 14,
+        title: "경기 종료 후 항의와 승부차기",
+        question_en: "The referee blows the whistle at the end of the second half of extra time after the ball has gone out of play for a throw-in near Team A’s penalty area. A Team B player angrily approaches the referee and shows clear dissent, complaining that the referee did not allow the throw-in to be taken. What is the decision if the same player has already been shown a yellow card (YC) and the match will be decided by penalties (penalty shoot-out)?",
+        answer_en: "Law 10 states that penalties are taken after the match has ended (they are not part of the match and therefore begin after the final whistle). Yellow cards are not carried forward into the penalty shoot-out, so a player who received a YC during normal or extra time and then receives a YC for dissent after the final whistle is not sent off. It is considered their first YC in the penalty shoot-out, and the player may take part in the penalties.",
+        question_ko: "연장 후반전 종료 직전, A팀 페널티 에어리어 근처에서 볼이 스로인 상황이 된 후 주심이 휘슬을 불어 경기를 종료시켰습니다. B팀 선수가 주심에게 분노하며 다가와 왜 스로인을 허용하지 않았느냐고 명백하게 항의했습니다. 만약 이 선수가 이미 한 차례 경고(YC)를 받았고 경기가 승부차기로 결정된다면 판정은 무엇입니까?",
+        answer_ko: "경기규칙 제10조에 따르면 승부차기는 경기가 종료된 후에 실시됩니다(경기의 일부가 아니며 종료 휘슬 후에 시작됨). 정규 시간이나 연장전 중에 받은 경고는 승부차기로 연계되지 않으므로, 경기 중 경고를 받은 선수가 종료 휘슬 후 항의로 경고를 받더라도 퇴장당하지 않습니다. 이는 승부차기에서 받은 첫 번째 경고로 간주되며, 해당 선수는 승부차기에 참여할 수 있습니다.",
+        key_point: "경기규칙 제10조 3항에 따라 경기 도중(연장전 포함) 선수들에게 내려진 주의 및 경고는 승부차기에 연계하여 적용하지 않습니다."
+    },
+    {
+        id: 15,
+        title: "골킥 전 골키퍼의 볼 이동과 지연",
+        question_en: "A few minutes before the end of the second half, Team A, which is one goal behind, shoots but the ball goes out for a goal kick. While Team A players are quickly leaving the penalty area, the Team B goalkeeper puts the ball on the ground, waits several seconds, then picks the ball up, moves a few metres, and places the ball on the other side of the goal area. What is the correct decision if the referee reacts before the goal kick is taken?",
+        answer_en: "If the referee decides this is deliberately delaying the restart, the goalkeeper is cautioned (yellow card). The offence does not change how play is restarted.",
+        question_ko: "후반 종료 몇 분 전, 한 골 뒤진 A팀이 슛을 했으나 볼이 나가 골킥이 선언되었습니다. A팀 선수들이 빠르게 페널티 에어리어 밖으로 나가는 동안, B팀 골키퍼는 볼을 바닥에 놓은 뒤 몇 초간 기다렸다가 다시 볼을 집어 들고 몇 미터 이동하여 골 에어리어의 반대편에 놓았습니다. 만약 골킥을 실시하기 전에 주심이 반응했다면 올바른 판정은 무엇입니까?",
+        answer_ko: "주심이 이를 의도적인 플레이 재개 지연이라고 판단한다면, 골키퍼는 경고(옐로카드)를 받습니다. 이 반칙으로 인해 플레이 재개 방법(골킥)이 바뀌지는 않습니다.",
+        key_point: "경기규칙 제12조 3항에 따라 플레이의 재개를 지연하는 행위는 경고 대상입니다. 재개 방법은 원래 판정인 골킥으로 유지됩니다."
+    },
+    {
+        id: 16,
+        title: "페널티 에어리어 내 SPA 반칙",
+        question_en: "An attacker is carelessly tackled by a defender inside the penalty area. The defender’s action stops a promising attack (SPA) because the attacker loses possession of the ball which is then kicked outside the penalty area by another defender. What is the correct decision?",
+        answer_en: "The referee awards a penalty kick. The defender is not cautioned for the SPA offence, as the foul was part of a challenge for the ball punished with the penalty kick, and the careless tackle itself does not warrant a yellow card.",
+        question_ko: "공격수가 페널티 에어리어 안에서 수비수로부터 조심성 없는 태클을 당했습니다. 공격수가 볼 소유권을 잃고 다른 수비수가 그 볼을 페널티 에어리어 밖으로 걷어냈으므로, 수비수의 행위는 유망한 공격(SPA)을 저지한 것이 되었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 페널티킥을 부여합니다. 파울이 볼에 대한 도전의 일환이었고 페널티킥으로 처벌받으므로, 수비수는 SPA 반칙에 대해 경고를 받지 않습니다. 또한 조심성 없는 태클 그 자체도 옐로카드 대상이 아닙니다.",
+        key_point: "경기규칙 제12조 3항 '득점 또는 명백한 득점 기회의 저지(DOGSO)' 및 SPA 관련 규정에 따르면, 페널티 에어리어 내에서 볼에 도전하는 과정의 반칙으로 SPA를 저지하면 경고를 주지 않습니다."
+    },
+    {
+        id: 17,
+        title: "노골적인 셔츠 잡아당기기",
+        question_en: "While an attacker is running with the ball, a defender grabs the opponent’s shirt and pulls them in a blatant, very unfair manner, causing the attacker to lose balance and the ball. What is the correct decision if allowing play to continue does not benefit the attacking team?",
+        answer_en: "The referee awards a direct free kick or penalty kick. Depending on the exact situation, the defender may be cautioned (yellow card) for blatant pulling as unsporting behaviour or for interfering with or stopping a promising attack.",
+        question_ko: "공격수가 볼을 가지고 달리는 동안, 수비수가 상대의 셔츠를 잡고 매우 부당하고 노골적인 방식으로 잡아당겨 공격수가 균형과 볼을 모두 잃게 했습니다. 어드밴티지를 주는 것이 공격팀에게 이득이 되지 않는다면 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 직접 프리킥 또는 페널티킥을 부여합니다. 구체적인 상황에 따라 수비수는 노골적으로 잡아당긴 행위에 대해 반스포츠적 행위로, 또는 유망한 공격을 방해하거나 저지한 것에 대해 경고(옐로카드)를 받을 수 있습니다.",
+        key_point: "경기규칙 제12조 1항에 따라 상대를 붙잡는 것은 직접 프리킥 반칙이며, 제12조 3항에 따라 반스포츠적 행위나 SPA로 경고를 받을 수 있습니다."
+    },
+    {
+        id: 18,
+        title: "어드밴티지 적용 후 공격 무산 시 징계",
+        question_en: "A defender commits a careless tackle on an opponent outside the penalty area that stops a promising attack. The referee applies advantage, as the ball goes to another attacker who runs into the penalty area and shoots. The ball goes over the crossbar without touching any other player. What is the correct decision?",
+        answer_en: "Play is restarted with a goal kick. There is no disciplinary sanction for the defender because, by playing the advantage, the promising attack was restored, and the careless tackle itself does not warrant a caution.",
+        question_ko: "수비수가 페널티 에어리어 밖에서 상대에게 조심성 없는 태클을 하여 유망한 공격을 저지했습니다. 주심은 볼이 다른 공격수에게 연결되어 페널티 에어리어 안으로 달려가 슛을 할 수 있었으므로 어드밴티지를 적용했습니다. 볼은 다른 어떤 선수에게도 맞지 않고 크로스바를 넘어갔습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "플레이는 골킥으로 재개합니다. 어드밴티지 적용을 통해 유망한 공격 상황이 복구되었으므로 수비수에 대한 징계는 없으며, 조심성 없는 태클 그 자체도 경고 대상이 아닙니다.",
+        key_point: "경기규칙 제12조 3항에 따르면, SPA 반칙 후 어드밴티지를 적용하여 공격이 계속되었다면 해당 반칙에 대해 경고를 주지 않습니다."
+    },
+    {
+        id: 19,
+        title: "드롭볼 재개 후 무모한 태클",
+        question_en: "Play is restarted with a dropped ball for Team A. After the ball touches the ground, a Team A player touches it several times with their feet, runs into the opponents’ penalty area, and is recklessly tackled by a Team B defender. What is the correct decision?",
+        answer_en: "The player receiving the dropped ball can dribble or continue playing the ball, with no limit to the number of touches. At the time of the tackle, the ball was in play, so the referee awards a penalty kick. Since the foul was reckless, the defender is cautioned (yellow card) for unsporting behaviour.",
+        question_ko: "플레이가 A팀을 위한 드롭볼로 재개되었습니다. 볼이 지면에 닿은 후, A팀 선수가 볼을 발로 여러 번 터치하며 상대팀 페널티 에어리어 안으로 달려 들어갔고, B팀 수비수로부터 무모한 태클을 당했습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "드롭볼을 받은 선수는 터치 횟수의 제한 없이 드리블을 하거나 계속 플레이할 수 있습니다. 태클 당시 볼은 인플레이 상황이었으므로 주심은 페널티킥을 부여합니다. 파울이 무모했으므로 수비수는 반스포츠적 행위로 경고(옐로카드)를 받습니다.",
+        key_point: "경기규칙 제8조 2항에 따라 드롭볼은 볼이 지면에 닿았을 때 인플레이가 되며, 이후 발생한 무모한 반칙은 직접 프리킥(페널티킥)과 경고 대상입니다."
+    },
+    {
+        id: 20,
+        title: "아웃 오브 플레이 된 볼을 걷어낸 행위",
+        question_en: "Team A is leading by one goal a few minutes before the end of the second half. While the ball is in play, a player from Team A uses significant force to deliberately kick the ball over the touchline, despite not being under pressure from any opponent. What is the correct decision?",
+        answer_en: "A throw-in is awarded to Team B. The Laws of the Game do not identify the player’s behaviour as a yellow card offence, especially as it cannot be considered delaying the restart of play because the ball was in play when it was kicked. However, the referee must make correct allowance for the time lost when determining the amount of additional time.",
+        question_ko: "A팀이 후반 종료 몇 분 전 한 골 차로 앞서고 있습니다. 볼이 인플레이 상황일 때, A팀 선수가 상대의 압박이 없는 상태에서 상당한 힘을 실어 의도적으로 볼을 터치라인 밖으로 찼습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "B팀에게 스로인을 부여합니다. 경기규칙은 이러한 행동을 경고성 반칙으로 규정하지 않습니다. 특히 볼을 찰 당시 인플레이 상황이었으므로 플레이 재개를 지연시킨 것으로 볼 수 없습니다. 그러나 주심은 추가 시간을 결정할 때 허비된 시간에 대해 정확하게 보충해야 합니다.",
+        key_point: "경기규칙 제12조 3항의 플레이 재개 지연은 '아웃 오브 플레이' 상황에서의 지연을 주로 의미합니다. 인플레이 중 볼을 밖으로 걷어내는 것은 그 자체로 경고 대상은 아니지만 추가 시간 계산에 반영됩니다."
+    },
+    {
+        id: 21,
+        title: "주장의 항의와 경고",
+        question_en: "After the referee awards a free kick against Team A, the captain approaches the referee and shows dissent while the referee is explaining the decision. What action can be taken against the captain?",
+        answer_en: "Referees’ decisions must always be respected and a team captain can be punished for dissent, just like any other player. Therefore, if a captain fails to interact with the referee in a respectful manner, a caution (yellow card) is issued.",
+        question_ko: "주심이 A팀에게 불리한 프리킥을 선언한 후, 주심이 판정을 설명하는 동안 팀 주장이 다가와 항의했습니다. 주장에 대해 어떤 조치를 취할 수 있습니까?",
+        answer_ko: "주심의 판정은 언제나 존중받아야 하며, 팀 주장은 다른 선수들과 마찬가지로 항의에 대해 처벌받을 수 있습니다. 따라서 주장이 주심과 존중하는 태도로 소통하지 못한다면 경고(옐로카드)가 주어집니다.",
+        key_point: "경기규칙 ‘주장만 접근 가능’ 가이드라인에 따르면, 주장은 주심과 존중하는 태도로 상호 소통해야 하며, 말이나 행동으로 항의하면 경고를 받습니다."
+    },
+    {
+        id: 22,
+        title: "골키퍼 방출 시 볼 가로채기 득점",
+        question_en: "A goalkeeper catches the ball inside their penalty area and releases it from their hands in an attempt to make a long pass. After the ball is thrown up but before it is kicked by the goalkeeper, an opposing attacker standing nearby extends a leg, kicks the ball, and scores a goal. What is the correct decision?",
+        answer_en: "The referee disallows the goal and awards an indirect free kick to the goalkeeper’s team, as opponents may not play the ball while the goalkeeper is in the process of releasing it. The attacker is not cautioned unless the action is reckless or stops/interferes with a promising attack, in which case a yellow card is shown.",
+        question_ko: "골키퍼가 페널티 에어리어 안에서 볼을 잡고 롱패스를 하기 위해 손에서 볼을 방출했습니다. 볼을 공중으로 던진 후 골키퍼가 킥을 하기 직전에, 근처에 서 있던 상대 공격수가 다리를 뻗어 볼을 차고 득점을 했습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 득점을 취소하고 골키퍼 팀에게 간접 프리킥을 부여합니다. 상대 선수는 골키퍼가 볼을 방출하는 과정 중에 볼을 플레이할 수 없기 때문입니다. 공격수의 행위가 무모하거나 유망한 공격을 저지/방해하지 않는 한 경고를 주지 않으며, 그런 경우에는 옐로카드를 보여줍니다.",
+        key_point: "경기규칙 제12조 2항에 따라 골키퍼가 손으로 볼을 방출하는 것을 방해하는 행위는 간접 프리킥으로 처벌됩니다."
+    },
+    {
+        id: 23,
+        title: "하프타임 중 터널 내 신체 가격",
+        question_en: "After the first half has ended, the referee sees a player striking an opponent in the tunnel on the way to the dressing rooms. What is the correct procedure?",
+        answer_en: "The referee has the power to show cards during the half-time interval, even if the offence occurs off the field of play. The player is shown a red card for violent conduct, takes no further part in the match, and cannot be replaced. Since the card is shown off the field, the referee must inform both teams and, where appropriate, ensure an announcement is made to the spectators before the second half begins.",
+        question_ko: "전반전이 끝난 후, 주심은 탈의실로 가는 터널 안에서 한 선수가 상대를 가격하는 것을 목격했습니다. 올바른 절차는 무엇입니까?",
+        answer_ko: "주심은 경기장 밖에서 반칙이 발생하더라도 하프타임 휴식 시간 동안 카드를 제시할 권한이 있습니다. 해당 선수는 난폭한 행위로 레드카드를 받고 퇴장당하며, 이후 경기에 더 이상 참여할 수 없고 교체될 수도 없습니다. 카드가 경기장 밖에서 제시되었으므로, 주심은 양 팀에 이 사실을 알려야 하며 적절한 경우 후반전 시작 전에 관중들에게 발표해야 합니다.",
+        key_point: "경기규칙 제5조 3항 및 제12조 4항에 따라 주심은 경기장 입장 시부터 종료 후 퇴장 시까지 징계 권한을 가지며, 경기 중 선수가 퇴장당하면 대체할 수 없습니다."
+    },
+    {
+        id: 24,
+        title: "페널티킥 시 공격적인 소리 지르기",
+        question_en: "At a penalty kick, a defending team player shouts loudly at the moment when an attacking team player is about to kick the ball. This unfair interference distracts the kicker and the penalty is missed. What is the correct decision?",
+        answer_en: "The penalty kick is retaken and the defending player is cautioned (yellow card) for unsporting behaviour.",
+        question_ko: "페널티킥 상황에서 공격 선수가 볼을 차려는 순간, 수비팀 선수가 큰 소리를 질렀습니다. 이 부당한 방해는 키커의 주의를 분산시켰고 페널티킥은 실축되었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "페널티킥을 다시 실시하며, 수비 선수는 반스포츠적 행위로 경고(옐로카드)를 받습니다.",
+        key_point: "경기규칙 제14조 2항에 따라 수비팀 선수의 침범이나 방해로 페널티킥이 실축된 경우 킥을 다시 실시하며, 제12조 3항에 따라 주의를 방해하는 행위는 경고 대상입니다."
+    },
+    {
+        id: 25,
+        title: "지도자의 볼 터치 부재와 지연 판단",
+        question_en: "The ball leaves the field of play by the touchline and rolls towards a coach who is standing in their technical area. The coach sees the ball coming close but makes no attempt to catch or stop it. Is the coach cautioned (yellow card) for delaying the restart of play if their team is winning at that time?",
+        answer_en: "Allowing the ball to go past the coach is judged differently from a deliberate action to delay the throw-in. There is no requirement in the Laws of the Game for the coach to stop the ball, so no disciplinary sanction can be taken if they fail to do so.",
+        question_ko: "볼이 터치라인 밖으로 나가 기술 지역에 서 있는 지도자 쪽으로 굴러갔습니다. 지도자는 볼이 가까이 오는 것을 보았지만 잡거나 멈추려는 시도를 하지 않았습니다. 만약 당시 그 팀이 이기고 있었다면, 이 지도자는 플레이 재개 지연으로 경고(옐로카드)를 받습니까?",
+        answer_ko: "볼이 지도자를 지나치게 내버려 두는 것은 스로인을 지연시키기 위한 의도적인 행동과는 다르게 판단됩니다. 경기규칙상 지도자가 볼을 멈춰 세워야 할 의무는 없으므로, 그렇게 하지 않았다고 해서 징계 조치를 취할 수는 없습니다.",
+        key_point: "경기규칙 제12조 3항의 재개 지연은 능동적인 지연 행위를 처벌합니다. 단순히 볼을 잡지 않은 행위는 반칙으로 규정되지 않습니다."
+    },
+    {
+        id: 26,
+        title: "종료 휘슬 후 구두 항의",
+        question_en: "After the final whistle has been blown, a player argues with the referee on the field of play and clearly shows dissent verbally, without attempting to touch the referee. What action can be taken against the player?",
+        answer_en: "The referee has the authority to take disciplinary action until leaving the field of play. Even though the match has ended, an appropriate card may still be shown if it helps manage the situation or calm the player. Verbal dissent is punished with a caution (yellow card), unless the words are offensive, insulting, or abusive (red card). Regardless of whether the card is shown or not, the referee must report the offence to the appropriate authorities.",
+        question_ko: "최종 종료 휘슬이 울린 후, 한 선수가 경기장에서 주심과 논쟁하며 주심을 터치하려는 시도는 하지 않은 채 구두로 명백한 항의를 했습니다. 해당 선수에 대해 어떤 조치를 취할 수 있습니까?",
+        answer_ko: "주심은 경기장을 떠날 때까지 징계 조치를 취할 권한이 있습니다. 경기가 종료되었더라도 상황을 관리하거나 선수를 진정시키는 데 도움이 된다면 적절한 카드를 제시할 수 있습니다. 구두 항의는 경고(옐로카드)로 처벌되나, 그 표현이 공격적, 모욕적, 욕설이라면 퇴장(레드카드) 조치합니다. 카드를 보여주는 여부와 상관없이 주심은 이 반칙을 관련 기관에 보고해야 합니다.",
+        key_point: "경기규칙 제5조 3항에 따라 주심은 경기 종료 후 경기장을 떠날 때까지 징계 권한을 가지며, 모든 불법 행위에 대해 보고해야 합니다."
+    },
+    {
+        id: 27,
+        title: "스로인 전 볼을 들고 지연하는 행위",
+        question_en: "A few minutes before the end of the second half, Team A, which is leading by one goal, is awarded a throw-in. A Team A player slowly walks to the touchline, picks up the ball, and excessively delays taking the throw-in. What is the correct decision if the referee intervenes before the ball is thrown?",
+        answer_en: "The player is cautioned (yellow card) for delaying the restart of play. Since the ball has not entered the field of play, the thrower’s offence does not change how play is restarted so the throw-in is taken by the same team.",
+        question_ko: "후반전 종료 몇 분 전, 한 골 앞서고 있는 A팀이 스로인을 얻었습니다. A팀 선수가 터치라인까지 천천히 걸어가서 볼을 집어 들고 스로인을 과도하게 지연시켰습니다. 볼을 던지기 전에 주심이 개입했다면 올바른 판정은 무엇입니까?",
+        answer_ko: "해당 선수는 플레이 재개 지연으로 경고(옐로카드)를 받습니다. 볼이 아직 경기장 안으로 들어오지 않았으므로, 던지는 선수의 반칙으로 인해 플레이 재개 방법이 바뀌지는 않으며 같은 팀이 다시 스로인을 실시합니다.",
+        key_point: "경기규칙 제12조 3항에 따라 재개를 지연하면 경고를 주며, 볼이 인플레이 되기 전의 반칙은 재개 방법을 바꾸지 않습니다."
+    },
+    {
+        id: 28,
+        title: "킥오프 전 경고 후 경기 중 두 번째 경고",
+        question_en: "A player is cautioned (shown a yellow card, YC) for unsporting behaviour between the toss of a coin and the kick-off. What is the correct procedure if the same player receives another YC during a match?",
+        answer_en: "The referee has the power to show red and yellow cards from the moment they enter the field at the start of the match. Therefore, a caution (YC) issued between the coin toss and the kick-off is carried into the match, and if they receive a second YC during the match the player is sent off (shown a red card).",
+        question_ko: "동전 토스와 킥오프 사이에 한 선수가 반스포츠적 행위로 경고(옐로카드, YC)를 받았습니다. 만약 이 선수가 경기 중 또 다른 경고를 받는다면 올바른 절차는 무엇입니까?",
+        answer_ko: "주심은 경기 시작을 위해 경기장에 들어서는 순간부터 레드카드와 옐로카드를 제시할 권한이 있습니다. 따라서 동전 토스와 킥오프 사이에 발령된 경고는 경기로 연계되며, 경기 중 두 번째 경고를 받으면 해당 선수는 퇴장(레드카드 제시)됩니다.",
+        key_point: "경기규칙 제5조 3항에 따라 주심은 경기장에 들어설 때부터 경기가 끝날 때까지 징계 조치를 할 수 있으며, 경기 시작 전 받은 경고는 누적됩니다."
+    },
+    {
+        id: 29,
+        title: "교체된 선수의 경기장 재진입 반칙",
+        question_en: "A player is substituted and leaves the field of play at the nearest point. While walking along the touchline towards their technical area, the substituted player notices the ball coming towards them, with an opponent chasing it. The substituted player re-enters the field and kicks the ball to stop a promising attack. What is the correct decision?",
+        answer_en: "The referee awards a direct free kick because the substituted player unfairly interfered with play. The offender is sent off (red card) by being shown two yellow cards, one for re-entering the field of play without the referee’s permission and another for unsporting behaviour (stopping a promising attack).",
+        question_ko: "어떤 선수가 교체되어 가장 가까운 지점으로 경기장을 떠났습니다. 터치라인을 따라 기술 지역으로 걸어가던 중, 이 교체된 선수는 볼이 자신 쪽으로 오고 있고 상대 선수가 쫓아오는 것을 보았습니다. 이 선수는 경기장으로 다시 들어가 볼을 차서 유망한 공격을 저지했습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 교체된 선수가 부당하게 플레이를 방해했으므로 직접 프리킥을 부여합니다. 반칙자는 두 장의 옐로카드를 받고 퇴장(레드카드)당합니다. 한 장은 주심의 허락 없이 경기장에 재진입한 것에 대해, 다른 한 장은 반스포츠적 행위(유망한 공격 저지)에 대해 주어집니다.",
+        key_point: "경기규칙 제3조 7항 및 제12조 3항에 따라 교체된 선수가 경기장에 들어와 방해하면 직접 프리킥이 주어지며, 무단 입장과 SPA 반칙에 대해 각각 경고를 주어 퇴장시킵니다."
+    },
+    {
+        id: 30,
+        title: "징계 절차 전 빠른 프리킥과 득점",
+        question_en: "A defending player, who has already been cautioned (yellow card) earlier in the match, stops a promising attack (SPA) by pulling an opponent’s shirt and is penalised with a direct free kick. Before the referee starts the disciplinary sanction procedure, an attacking player quickly takes the free kick and passes the ball to a team-mate who scores a goal. What is the correct decision?",
+        answer_en: "The goal is awarded because the attacking team had a clear scoring opportunity, and the referee had not yet started the disciplinary sanction procedure. Since the quick free kick restored the previously 'lost' promising attack, the defender does not receive a second caution for the SPA offence.",
+        question_ko: "경기 전반에 이미 한 차례 경고를 받은 수비수가 상대의 셔츠를 잡아당겨 유망한 공격(SPA)을 저지했고 직접 프리킥이 선언되었습니다. 주심이 징계 절차를 시작하기 전에 공격팀 선수가 프리킥을 빠르게 실시하여 동료에게 패스했고 득점이 되었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "공격팀에게 명백한 득점 기회가 있었고 주심이 아직 징계 절차를 시작하지 않았으므로 득점을 인정합니다. 빠른 프리킥을 통해 이전에 '상실되었던' 유망한 공격 상황이 복구되었으므로, 수비수는 SPA 반칙에 대해 두 번째 경고를 받지 않습니다.",
+        key_point: "경기규칙 제12조 3항에 따라 징계 절차 시작 전 빠른 프리킥으로 득점 기회가 복구되었다면, SPA 반칙에 대한 경고는 면제됩니다."
+    },
+    {
+        id: 31,
+        title: "기술 스태프의 플레이 재개 지연",
+        question_en: "After the ball has gone out of play for a throw-in for Team A, an assistant coach from Team B kicks the ball away to delay the restart of play. What is the correct decision?",
+        answer_en: "The assistant coach is shown a red card and sent from the technical area and surrounds of the field of play. The referee does not award a free kick because the offence occurred while the ball was out of play. Play restarts with a throw-in for Team A.",
+        question_ko: "A팀의 스로인 상황에서 볼이 나간 후, B팀의 보조 코치가 플레이 재개를 지연시키기 위해 볼을 차버렸습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "보조 코치는 레드카드를 받고 기술 지역 및 경기장 주변에서 내보내집니다. 반칙이 아웃 오브 플레이 상황에서 발생했으므로 주심은 프리킥을 부여하지 않습니다. 플레이는 A팀의 스로인으로 재개합니다.",
+        key_point: "경기규칙 제12조 3항 '팀 임원'에 대한 규정에 따르면, 의도적으로 볼을 차내는 등 플레이 재개를 지연시키는 행위는 퇴장 대상입니다."
+    },
+    {
+        id: 32,
+        title: "골키퍼 8초 위반 유발 방해",
+        question_en: "An attacker prevents the goalkeeper from releasing the ball from the hands, causing the goalkeeper to hold the ball for more than eight seconds. What is the correct decision?",
+        answer_en: "Unless the advantage can be played, the referee stops play and awards the goalkeeper’s team: • a direct free kick – if the attacker touched the goalkeeper • an indirect free kick – if no contact was made. The attacker is not cautioned, unless the referee judges that their offence was reckless or stopped/interfered with a promising attack (yellow card).",
+        question_ko: "공격수가 골키퍼가 손에서 볼을 방출하는 것을 방해하여, 골키퍼가 볼을 8초 넘게 소유하게 만들었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "어드밴티지를 적용할 수 없는 한, 주심은 플레이를 중단시키고 골키퍼 팀에게 다음을 부여합니다: • 공격수가 골키퍼를 터치했다면 직접 프리킥 • 신체 접촉이 없었다면 간접 프리킥. 공격수의 반칙이 무모하거나 유망한 공격을 저지/방해했다고 주심이 판단하지 않는 한 경고를 주지 않습니다(그럴 경우 옐로카드).",
+        key_point: "경기규칙 제12조 2항 및 3항에 따라 골키퍼의 방출을 방해하는 행위는 신체 접촉 여부에 따라 처벌되며, 8초 규정 위반의 원인이 상대 방해라면 골키퍼는 처벌되지 않습니다."
+    },
+    {
+        id: 33,
+        title: "의도하지 않은 핸드볼 후 득점 상황",
+        question_en: "An attacker takes a shot and the ball is heading towards the empty goal. A defender, unable to clear the ball in time, accidentally touches it with their hand/arm inside the penalty area while attempting to block the shot (in doing so, the defender’s hand/arm makes their body unnaturally bigger). The ball then changes direction and goes to another attacker who scores a goal. What is the correct decision?",
+        answer_en: "The referee plays the advantage and awards the goal. If the defender had denied the opposing team a goal and the referee had awarded a penalty kick for a non-deliberate handball offence, the defender would have been cautioned (yellow card). As the advantage was applied, there is no disciplinary sanction for the defender.",
+        question_ko: "공격수가 슛을 했고 볼이 비어있는 골문으로 향하고 있습니다. 수비수가 제때 걷어내지 못하고 슛을 차단하려다 페널티 에어리어 안에서 실수로 손이나 팔에 볼이 닿았습니다(이 과정에서 수비수의 손/팔이 신체를 부자연스럽게 크게 만들었습니다). 그 후 볼이 방향을 바꾸어 다른 공격수에게 갔고 득점이 되었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 어드밴티지를 적용하여 득점을 인정합니다. 만약 수비수가 득점을 저지했고 주심이 의도하지 않은 핸드볼 반칙에 대해 페널티킥을 선언했다면 수비수는 경고(옐로카드)를 받았을 것입니다. 그러나 어드밴티지가 적용되었으므로 수비수에 대한 징계 조치는 없습니다.",
+        key_point: "경기규칙 제12조 3항에 따라 의도하지 않은 핸드볼로 DOGSO 상황이 발생했더라도 어드밴티지로 득점이 되었다면 징계 조치를 하지 않습니다."
+    },
+    {
+        id: 34,
+        title: "페널티 에어리어 내 비의도적 핸드볼 SPA",
+        question_en: "A defender accidentally touches the ball with the hand/arm within their penalty area and stops a promising attack (SPA). The defender does not move the hand/arm towards the ball, however, the hand/arm has made their body unnaturally bigger. What is the correct decision?",
+        answer_en: "The referee awards a penalty kick for a handball offence (unnatural position of the hand/arm). The defender is not cautioned (no yellow card) for the SPA offence because the handball offence was not deliberate.",
+        question_ko: "수비수가 자신의 페널티 에어리어 안에서 실수로 손/팔에 볼이 닿아 유망한 공격(SPA)을 저지했습니다. 수비수가 손/팔을 볼 쪽으로 움직이지는 않았지만, 손/팔이 신체를 부자연스럽게 크게 만들었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 핸드볼 반칙(손/팔의 부자연스러운 위치)에 대해 페널티킥을 부여합니다. 핸드볼 반칙이 의도적이지 않았으므로 수비수는 SPA 반칙에 대해 경고(옐로카드)를 받지 않습니다.",
+        key_point: "경기규칙 제12조 3항에 따라, 페널티 에어리어 내에서 볼에 도전하는 과정이나 의도하지 않은 핸드볼로 유망한 공격(SPA)을 저지하여 페널티킥이 선언된 경우, 해당 선수에게 경고를 주지 않습니다."
+    },
+    {
+        id: 35,
+        title: "페널티 에어리어 내 비의도적 핸드볼 DOGSO",
+        question_en: "A defender’s hand/arm prevents the ball from going into the goal. The defender did not deliberately handle the ball, but their hand/arm made the defender’s body unnaturally bigger. What is the correct decision if the hand/arm makes contact with the ball inside the defender’s penalty area?",
+        answer_en: "The referee awards a penalty kick for a handball offence (unnatural position of the hand/arm). The defender is cautioned (yellow card) for denying the opposing team a goal but is not sent off (no red card) because the handball offence was not deliberate.",
+        question_ko: "수비수의 손/팔이 볼이 골문으로 들어가는 것을 막았습니다. 수비수가 의도적으로 핸드볼을 한 것은 아니지만, 손/팔이 수비수의 신체를 부자연스럽게 크게 만들었습니다. 수비수의 페널티 에어리어 안에서 손/팔이 볼에 접촉했다면 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 핸드볼 반칙(손/팔의 부자연스러운 위치)에 대해 페널티킥을 부여합니다. 수비수는 상대팀의 득점을 저지한 것에 대해 경고(옐로카드)를 받으나, 핸드볼 반칙이 의도적이지 않았으므로 퇴장(레드카드)당하지는 않습니다.",
+        key_point: "경기규칙 제12조 3항에 따라, 의도하지 않은 핸드볼 반칙으로 상대방의 득점 또는 명백한 득점 기회를 저지하여 페널티킥을 선언한 경우, 반칙을 범한 선수는 퇴장이 아닌 경고를 받습니다."
+    },
+    {
+        id: 36,
+        title: "핸드볼 DOGSO의 징계 차이",
+        question_en: "A player commits a handball offence within their penalty area which denies an opponent an obvious goal-scoring opportunity (DOGSO) and the referee awards a penalty kick. What is the correct sanction?",
+        answer_en: "When the referee awards a penalty kick for a handball DOGSO offence, the player is: • cautioned (yellow card) for a non-deliberate handball offence • sent off (red card) for a deliberate handball offence",
+        question_ko: "어떤 선수가 자신의 페널티 에어리어 안에서 상대의 명백한 득점 기회(DOGSO)를 저지하는 핸드볼 반칙을 범했고 주심이 페널티킥을 선언했습니다. 올바른 징계는 무엇입니까?",
+        answer_ko: "핸드볼 DOGSO 반칙으로 페널티킥을 부여할 때, 해당 선수는 다음과 같이 처벌됩니다: • 의도하지 않은 핸드볼 반칙인 경우 경고(옐로카드) • 의도적인 핸드볼 반칙인 경우 퇴장(레드카드)",
+        key_point: "경기규칙 제12조 3항에 명시된 대로, 의도적인 핸드볼로 DOGSO를 저지하면 위치에 상관없이 퇴장이지만, 페널티 에어리어 내에서 의도하지 않은 핸드볼로 DOGSO를 저지하여 페널티킥이 주어지면 경고로 감경됩니다."
+    },
+    {
+        id: 37,
+        title: "페널티 에어리어 내 DOGSO 반칙의 징계",
+        question_en: "A player commits an offence within their penalty area which denies an opponent an obvious goal-scoring opportunity and the referee awards a penalty kick. What is the correct sanction?",
+        answer_en: "The player is: • cautioned (yellow card, YC) – if the offence was an attempt to play the ball or challenge for the ball, or a non-deliberate handball • sent off (red card, RC) – in all other circumstances (e.g. deliberate handball, holding, pulling, pushing, no possibility to play the ball)",
+        question_ko: "어떤 선수가 자신의 페널티 에어리어 안에서 상대의 명백한 득점 기회를 저지하는 반칙을 범했고 주심이 페널티킥을 선언했습니다. 올바른 징계는 무엇입니까?",
+        answer_ko: "해당 선수는 다음과 같이 처벌됩니다: • 볼을 플레이하려고 시도했거나 볼에 도전하는 과정에서의 반칙, 또는 의도하지 않은 핸드볼인 경우 경고(옐로카드, YC) • 그 외 모든 상황(예: 의도적인 핸드볼, 홀딩, 잡아당기기, 밀기, 볼을 플레이할 가능성이 없는 경우 등)에서는 퇴장(레드카드, RC)",
+        key_point: "경기규칙 제12조 3항에 따라, 페널티 에어리어 내 DOGSO 반칙 시 볼에 대한 정당한 도전 의사가 있었다면 '이중 처벌' 방지 원칙에 의해 퇴장 대신 경고를 줍니다."
+    },
+    {
+        id: 38,
+        title: "핸드볼 반칙의 경고 및 퇴장 기준",
+        question_en: "Which handball offences are punished with a caution (yellow card, YC)/sending-off (red card, RC)?",
+        answer_en: "A player is cautioned (YC) if they handle the ball: • to interfere with or stop a promising attack (except where the referee awards a penalty kick for a non-deliberate handball offence) • in an attempt to score a goal • in an unsuccessful attempt to prevent a goal. A player is sent off (RC) if they deny the opposing team a goal or an obvious goal-scoring opportunity by committing: • a deliberate handball offence (wherever the offence occurs) • a non-deliberate handball offence outside their own penalty area",
+        question_ko: "어떤 핸드볼 반칙들이 경고(옐로카드, YC) 또는 퇴장(레드카드, RC)으로 처벌됩니까?",
+        answer_ko: "선수가 다음과 같이 핸드볼을 하면 경고(YC)를 받습니다: • 유망한 공격을 방해하거나 저지한 경우(단, 의도하지 않은 핸드볼로 페널티킥이 주어지는 경우는 제외) • 득점을 시도한 경우 • 득점을 막으려 했으나 실패한 경우. 선수가 다음과 같은 핸드볼 반칙으로 상대팀의 득점 또는 명백한 득점 기회를 저지하면 퇴장(RC)당합니다: • 의도적인 핸드볼 반칙(장소 불문) • 자신의 페널티 에어리어 밖에서 범한 의도하지 않은 핸드볼 반칙",
+        key_point: "경기규칙 제12조 3항에 따라 핸드볼 반칙의 징계는 의도성 여부와 전술적 영향(SPA/DOGSO), 그리고 발생 위치에 따라 결정됩니다."
+    },
+    {
+        id: 39,
+        title: "프리킥 실시자의 두 번째 터치 방해",
+        question_en: "A defender takes a free kick inside their own half and kicks the ball towards their goalkeeper. The pass is weak and inaccurate, and an opposing attacker runs towards the ball. The defender chases the ball and kicks it before the attacker, preventing them from gaining possession. What is the correct decision?",
+        answer_en: "The defender who took the free kick cannot touch the ball a second time until it has touched another player. The referee awards an indirect free kick to the attacker’s team and takes the appropriate disciplinary sanction: • caution (yellow card) – if the second touch stopped a promising attack • sending-off (red card) – if it denied an obvious goal-scoring opportunity",
+        question_ko: "수비수가 자신의 진영 안에서 프리킥을 실시하며 자신의 골키퍼 쪽으로 볼을 찼습니다. 패스가 약하고 부정확하여 상대 공격수가 볼을 향해 달려갔습니다. 수비수가 볼을 쫓아가서 공격수보다 먼저 볼을 차내어 상대가 소유권을 얻는 것을 막았습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "프리킥을 실시한 수비수는 다른 선수가 터치하기 전까지 볼을 두 번 터치할 수 없습니다. 주심은 공격팀에게 간접 프리킥을 부여하고 적절한 징계 조치를 취합니다: • 두 번째 터치가 유망한 공격을 저지했다면 경고(옐로카드) • 명백한 득점 기회를 저지했다면 퇴장(레드카드)",
+        key_point: "경기규칙 제13조 3항에 따라 키커가 다른 선수의 터치 전 두 번 플레이하는 것은 반칙이며, 이로 인해 SPA나 DOGSO 상황이 발생하면 제12조 3항에 따라 징계합니다."
+    },
+    {
+        id: 40,
+        title: "프리킥 시 두 번째 터치와 징계 - 39번과 동일",
+        question_en: "A defender takes a free kick inside their own half and kicks the ball towards their goalkeeper. The pass is weak and inaccurate, and an opposing attacker runs towards the ball. The defender chases the ball and kicks it before the attacker, preventing them from gaining possession. What is the correct decision?",
+        answer_en: "The defender who took the free kick cannot touch the ball a second time until it has touched another player. The referee awards an indirect free kick to the attacker’s team and takes the appropriate disciplinary sanction: • caution (yellow card) – if the second touch stopped a promising attack • sending-off (red card) – if it denied an obvious goal-scoring opportunity",
+        question_ko: "수비수가 자신의 진영 안에서 프리킥을 실시하며 자신의 골키퍼 쪽으로 볼을 찼습니다. 패스가 약하고 부정확하여 상대 공격수가 볼을 향해 달려갔습니다. 수비수가 볼을 쫓아가서 공격수보다 먼저 볼을 차내어 상대가 소유권을 얻는 것을 막았습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "프리킥을 실시한 수비수는 다른 선수가 터치하기 전까지 볼을 두 번 터치할 수 없습니다. 주심은 공격팀에게 간접 프리킥을 부여하고 적절한 징계 조치를 취합니다: • 두 번째 터치가 유망한 공격을 저지했다면 경고(옐로카드) • 명백한 득점 기회를 저지했다면 퇴장(레드카드)",
+        key_point: "경기규칙 제13조 및 제12조 규정에 따라 재개 시 '두 번 터치' 반칙은 간접 프리킥으로 처벌되며, 그 결과에 따라 징계 수위가 결정됩니다."
+    },
+    {
+        id: 41,
+        title: "프리킥 시 상대 거리 위반과 어드밴티지",
+        question_en: "While a player from Team A is preparing to take a free kick, an opponent from Team B moves forward and is less than 9.15 m from the ball when the kick is taken. The pass from the kicker is not intercepted by the opponent, and the ball reaches another Team A player who gains control of it without being under pressure from any Team B players. What is the correct decision?",
+        answer_en: "The referee applies advantage if allowing play to continue benefits Team A more than retaking the free kick. Depending on the exact circumstances, the referee may decide to caution (yellow card) or warn the offending Team B player when the ball is next out of play.",
+        question_ko: "A팀 선수가 프리킥을 준비하는 동안, B팀 상대 선수가 앞으로 이동하여 킥이 실시될 때 볼에서 9.15m 미만 거리에 있었습니다. 키커의 패스는 상대에게 가로채이지 않았고, 볼은 B팀 선수들의 압박을 받지 않는 다른 A팀 선수에게 연결되어 컨트롤되었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 플레이를 계속하는 것이 프리킥을 다시 실시하는 것보다 A팀에게 더 이득이 된다면 어드밴티지를 적용합니다. 구체적인 상황에 따라, 주심은 볼이 다음 아웃 오브 플레이가 되었을 때 반칙을 범한 B팀 선수에게 주의를 주거나 경고(옐로카드) 조치를 내릴 수 있습니다.",
+        key_point: "경기규칙 제13조 3항에 따라 상대는 규정된 거리만큼 떨어져야 하지만, 주심은 제5조 3항에 의거하여 반칙하지 않은 팀에게 이득이 된다면 어드밴티지를 적용할 수 있습니다."
+    },
+    {
+        id: 42,
+        title: "볼과 상관없는 지역에서의 발 밟기 반칙",
+        question_en: "A player deliberately steps with some force on an opponent’s foot. This action is not part of a challenge for the ball, as the ball is in play on the opposite side of the field. What is the correct decision?",
+        answer_en: "The referee awards a direct free kick or penalty kick, depending on where the offence occurred. The offending player is: • sent off (red card) for violent conduct if excessive force or brutality was used; or • cautioned (yellow card) for unsporting behaviour in other cases.",
+        question_ko: "한 선수가 의도적으로 어느 정도의 힘을 실어 상대의 발을 밟았습니다. 볼은 경기장 반대편에서 인플레이 상황이므로 이 행위는 볼에 대한 도전의 일환이 아닙니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 반칙이 일어난 위치에 따라 직접 프리킥 또는 페널티킥을 부여합니다. 반칙을 범한 선수는 다음과 같이 처벌됩니다: • 과도한 힘이나 잔인함이 사용되었다면 난폭한 행위로 퇴장(레드카드) • 그 외의 경우 반스포츠적 행위로 경고(옐로카드)",
+        key_point: "경기규칙 제12조 1항 및 4항(난폭한 행위)에 따라, 볼에 도전하지 않는 상황에서 가해진 물리적 공격은 직접 프리킥(또는 페널티킥) 반칙이며 강도에 따라 퇴장 대상이 됩니다."
+    },
+    {
+        id: 43,
+        title: "페널티 에어리어 내 시뮬레이션과 경고 누적",
+        question_en: "An attacking player (Team A) and a defending player (Team B) run towards the ball inside the penalty area. The attacker suddenly falls to the ground and pretends to have been fouled, despite there being no contact. What is the correct decision if the attacker has already received a caution (yellow card) earlier in the match?",
+        answer_en: "An attempt to deceive the referee by simulating a foul results in a caution (yellow card) for unsporting behaviour. Since the Team A player has already been cautioned, they are shown a second yellow card, followed by a red card, and sent off. If the referee stopped play for this simulation, play restarts with an indirect free kick awarded to Team B at the location of the offence.",
+        question_ko: "공격수(A팀)와 수비수(B팀)가 페널티 에어리어 안에서 볼을 향해 달리고 있습니다. 접촉이 없었음에도 불구하고 공격수가 갑자기 지면에 쓰러지며 파울을 당한 척했습니다. 만약 이 공격수가 이미 경기 중 한 차례 경고(옐로카드)를 받았다면 올바른 판정은 무엇입니까?",
+        answer_ko: "파울을 가장하여 주심을 속이려는 시도는 반스포츠적 행위로 경고(옐로카드)를 받게 됩니다. A팀 선수가 이미 경고를 받았으므로, 두 번째 옐로카드를 보여준 뒤 레드카드를 보여주고 퇴장시킵니다. 주심이 이 시뮬레이션으로 인해 플레이를 중단시켰다면, 플레이는 반칙이 발생한 지점에서 B팀의 간접 프리킥으로 재개합니다.",
+        key_point: "경기규칙 제12조 3항에 따라 시뮬레이션은 반스포츠적 행위로 경고 대상이며, 제12조 2항에 따라 재개 방법은 간접 프리킥입니다."
+    },
+    {
+        id: 44,
+        title: "하프타임 중 경기장 밖에서의 구두 항의",
+        question_en: "After the first half has ended, a player argues with the referee, verbally protesting against a referee’s decision made earlier in the match. This occurs while both the player and referee are outside the field of play, heading towards the tunnel. What is the correct procedure in this situation?",
+        answer_en: "According to Law 5, the referee has the power to show cards during the half-time interval. Therefore, the player must be cautioned (yellow card) for dissent. If the card is shown off the field of play, the referee must inform both teams and, where appropriate, ensure that an announcement is made to spectators before the second half begins.",
+        question_ko: "전반전이 끝난 후, 한 선수가 경기 중 내려진 주심의 판정에 대해 구두로 항의하며 주심과 논쟁했습니다. 이는 선수와 주심이 모두 경기장 밖에 있으며 터널을 향해 가고 있는 동안 발생했습니다. 이 상황에서 올바른 절차는 무엇입니까?",
+        answer_ko: "경기규칙 제5조에 따라 주심은 하프타임 휴식 시간 동안 카드를 제시할 권한이 있습니다. 따라서 해당 선수는 항의로 경고(옐로카드)를 받아야 합니다. 카드가 경기장 밖에서 제시되었다면, 주심은 양 팀에 이를 알려야 하며 적절한 경우 후반전 시작 전에 관중들에게 발표되도록 해야 합니다.",
+        key_point: "경기규칙 제5조 3항 및 제12조 4항에 따라 주심은 경기 시작 전 입장 시부터 종료 후 퇴장 시까지 징계 권한을 유지합니다."
+    },
+    {
+        id: 45,
+        title: "연쇄적인 무모한 태클과 SPA 반칙",
+        question_en: "A defender recklessly tackles an attacker. The referee applies advantage because the attacker quickly gets up and continues running with the ball. The defender then chases the attacker, pulls their shirt and thus stops a promising attack (SPA) outside the penalty area. What is the correct decision?",
+        answer_en: "The referee stops play and awards a direct free kick from the position of the shirt-pulling offence. Since two separate cautionable offences have occurred, even though close together, the defender must receive two cautions: one for the reckless challenge and another for SPA. The defender is therefore shown two yellow cards, followed by a red card, and is sent off.",
+        question_ko: "수비수가 공격수에게 무모한 태클을 했습니다. 공격수가 빠르게 일어나 볼을 가지고 계속 달렸으므로 주심은 어드밴티지를 적용했습니다. 수비수가 다시 공격수를 쫓아가 셔츠를 잡아당겼고, 이로 인해 페널티 에어리어 밖에서 유망한 공격(SPA)이 저지되었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 플레이를 중단시키고 셔츠를 잡아당기는 반칙이 발생한 지점에서 직접 프리킥을 부여합니다. 비록 짧은 간격이었지만 두 가지 별개의 경고성 반칙이 발생했으므로, 수비수는 무모한 도전에 대해 한 장, SPA에 대해 한 장의 경고를 각각 받아야 합니다. 따라서 수비수는 두 장의 옐로카드를 받고 이어서 레드카드를 받아 퇴장당합니다.",
+        key_point: "경기규칙 제12조 3항 '징계 조치'에 따르면, 두 가지 다른 경고성 반칙이 발생한 경우(거의 동시에 발생하더라도) 경고 두 장을 주어야 합니다."
+    },
+    {
+        id: 46,
+        title: "페널티 에어리어 내 일반적인 의도적 핸드볼",
+        question_en: "A defender deliberately handles the ball inside their penalty area while competing with an attacker for possession. At this moment, several players from both teams are inside the penalty area, meaning the handball does not deny the attacking team an obvious goal-scoring opportunity or stop a promising attack. What is the correct decision?",
+        answer_en: "Any deliberate handball by a defending team player inside their penalty area is penalised with a penalty kick. No disciplinary sanction is required as there was no DOGSO nor stopping a promising attack.",
+        question_ko: "수비수가 공격수와 소유권 경쟁을 하던 중 자신의 페널티 에어리어 안에서 의도적으로 핸드볼을 했습니다. 이 순간 양 팀의 여러 선수들이 페널티 에어리어 안에 있었으므로, 이 핸드볼이 공격팀의 명백한 득점 기회를 저지하거나 유망한 공격을 저지한 것은 아니었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "수비팀 선수가 자신의 페널티 에어리어 안에서 범한 의도적인 핸드볼은 페널티킥으로 처벌됩니다. DOGSO나 유망한 공격 저지 상황이 아니었으므로 별도의 징계 조치는 필요하지 않습니다.",
+        key_point: "경기규칙 제12조 1항에 따라 핸드볼은 직접 프리킥(페널티 에어리어 내에서는 페널티킥) 사유이나, 제12조 3항의 징계 요건(SPA/DOGSO 등)을 충족하지 않으면 카드 제시는 하지 않습니다."
+    },
+    {
+        id: 47,
+        title: "무모한 태클로 인한 SPA 저지",
+        question_en: "A defender from Team A recklessly tackles an opponent near the touchline and thus stops a promising attack by Team B. The referee stops play because there is no advantage for Team B. What is the correct restart of play and disciplinary sanction?",
+        answer_en: "The referee awards a direct free kick to Team B and cautions the defender for the reckless challenge. When two offences are committed at the same time, only one yellow card is shown, as the referee punishes the more serious offence. In this case, the physical, reckless foul is more serious than the tactical offence of stopping a promising attack.",
+        question_ko: "A팀 수비수가 터치라인 근처에서 상대에게 무모한 태클을 하여 B팀의 유망한 공격을 저지했습니다. B팀에게 어드밴티지가 없었으므로 주심은 플레이를 중단시켰습니다. 올바른 플레이 재개와 징계 조치는 무엇입니까?",
+        answer_ko: "주심은 B팀에게 직접 프리킥을 부여하고, 무모한 도전을 한 수비수에게 경고를 줍니다. 두 가지 반칙이 동시에 발생했을 때 주심은 더 심한 반칙을 처벌하므로 한 장의 옐로카드만 보여줍니다. 이 상황에서는 신체적인 무모한 파울이 전술적인 반칙인 유망한 공격 저지보다 더 심한 것으로 간주됩니다.",
+        key_point: "경기규칙 제5조 3항에 따라 동시에 여러 반칙이 일어나면 더 심한 반칙으로 처벌합니다. 무모한 반칙(경고)과 SPA(경고)가 겹칠 경우 더 중한 신체적 반칙으로 기록됩니다."
+    },
+    {
+        id: 48,
+        title: "스로인 후 골키퍼의 핸드볼 위반",
+        question_en: "A defender takes a throw-in and throws the ball towards their own goalkeeper. An attacker chases after the ball to intercept the pass, but the goalkeeper also runs to the ball, extends their arms, and handles the ball inside the penalty area before the attacker. What is the correct decision if the ball was moving towards the goal, the attacker was likely to gain control of the ball, and the goalkeeper was nearer to their goal line than any other defending team player?",
+        answer_en: "The goalkeeper cannot handle the ball after receiving it directly from a team-mate’s throw-in. In this situation, an indirect free kick is awarded to the attacking team, but there is no disciplinary sanction so the referee does not need to judge if the goalkeeper’s handball offence stopped a promising attack or denied a goal or an obvious goal-scoring opportunity.",
+        question_ko: "수비수가 스로인을 실시하여 자신의 골키퍼 쪽으로 볼을 던졌습니다. 공격수가 패스를 가로채기 위해 볼을 쫓아갔으나, 골키퍼 역시 볼을 향해 달려가 팔을 뻗어 공격수보다 먼저 페널티 에어리어 안에서 볼을 손으로 건드렸습니다. 볼이 골문을 향해 움직이고 있었고, 공격수가 볼 소유권을 얻을 가능성이 높았으며, 골키퍼가 다른 어떤 수비수보다 자신의 골라인에 가까이 있었다면 올바른 판정은 무엇입니까?",
+        answer_ko: "골키퍼는 동료 선수의 스로인을 직접 받은 후에는 볼을 손으로 다룰 수 없습니다. 이 상황에서 공격팀에게 간접 프리킥이 부여되지만, 징계 조치는 없으므로 주심은 골키퍼의 핸드볼 반칙이 유망한 공격을 저지했는지 또는 득점이나 명백한 득점 기회를 저지했는지 판단할 필요가 없습니다.",
+        key_point: "경기규칙 제12조 2항 및 118페이지 규정에 따라, 골키퍼가 자신의 페널티 에어리어 내에서 허용되지 않는 볼을 다루면 간접 프리킥이 주어지나 징계 대상은 아닙니다."
+    },
+    {
+        id: 49,
+        title: "경기장 밖에서 가해진 난폭한 행위",
+        question_en: "A defender (Team A) and an attacker (Team B) challenge for the ball without committing a foul. After the attacker gains possession/control of the ball, the defender deliberately kicks the opponent’s leg with excessive force when the ball is no longer within playing distance. What is the correct decision if the offence occurs outside the penalty area?",
+        answer_en: "The referee stops play, awards a direct free kick to Team B, and sends off the defender. The red card is for ‘violent conduct’, not ‘serious foul play’, because the offender’s action was not part of a challenge for the ball.",
+        question_ko: "수비수(A팀)와 공격수(B팀)가 반칙 없이 볼에 도전했습니다. 공격수가 볼 소유/컨트롤을 얻은 후, 볼이 더 이상 플레이 가능 거리 안에 있지 않을 때 수비수가 의도적으로 과도한 힘을 사용하여 상대의 다리를 찼습니다. 이 반칙이 페널티 에어리어 밖에서 발생했다면 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 플레이를 중단시키고 B팀에게 직접 프리킥을 부여하며 수비수를 퇴장시킵니다. 반칙자의 행위가 볼에 대한 도전의 일환이 아니었으므로 레드카드는 ‘심한 반칙 플레이’가 아닌 ‘난폭한 행위’에 해당합니다.",
+        key_point: "경기규칙 제12조 4항에 따라 볼에 도전하지 않으면서 과도한 힘을 사용하는 행위는 난폭한 행위로 처벌되며, 재개 방법은 물리적 반칙이 발생한 지점에서의 직접 프리킥입니다."
+    },
+    {
+        id: 50,
+        title: "드롭볼 재개 직후의 SPA 반칙",
+        question_en: "Play is restarted with a dropped ball for a Team A player in the middle of the field. After the ball has touched the ground, an opponent (Team B), who was more than 4 m away, quickly runs to the ball and plays it first. Surprised by this action, the Team A player pulls the opponent to stop a promising attack (SPA). What is the correct decision?",
+        answer_en: "The opponent was allowed to play the ball before the player for whom the ball was dropped because the required distance was respected until the ball touched the ground. From that moment, the ball was in play and any player could play it (no offence by Team B). Consequently, the referee punishes the pulling offence committed by Team A with a direct free kick and a caution (yellow card) for unsporting behaviour (SPA).",
+        question_ko: "필드 중앙에서 A팀 선수를 위한 드롭볼로 플레이가 재개되었습니다. 볼이 지면에 닿은 후, 4m 이상 떨어져 있던 상대(B팀)가 빠르게 달려와 먼저 볼을 플레이했습니다. 이에 놀란 A팀 선수가 유망한 공격(SPA)을 저지하기 위해 상대를 잡아당겼습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "볼이 지면에 닿을 때까지 규정된 거리를 유지했으므로, 상대 선수는 드롭볼 대상 선수보다 먼저 볼을 플레이할 수 있었습니다. 그 순간부터 볼은 인플레이 상황이었고 어떤 선수든 플레이할 수 있었습니다(B팀의 반칙 아님). 따라서 주심은 A팀 선수가 범한 잡아당기기 반칙에 대해 직접 프리킥을 부여하고 반스포츠적 행위(SPA)로 경고(옐로카드) 조치합니다.",
+        key_point: "경기규칙 제8조 2항에 따라 드롭볼은 지면에 닿으면 인플레이가 되며, 이후 발생한 신체 반칙은 직접 프리킥과 적절한 징계 대상입니다."
+    },
+    {
+        id: 51,
+        title: "페널티 에어리어 밖 조심성 없는 태클 DOGSO",
+        question_en: "A defender carelessly tackles an attacker outside the penalty area. What is the correct decision if this foul denies an opponent an obvious goal-scoring opportunity (DOGSO)?",
+        answer_en: "The referee stops play and awards a direct free kick to the attacking team. Although the tackle was ‘only’ careless, the defender is sent off (red card, RC) because the referee punishes the more serious offence (all DOGSO offences committed outside the offender’s penalty area result in a RC). For DOGSO offences it is the tactical impact that is the determining factor not the (physical) seriousness of the offence.",
+        question_ko: "수비수가 페널티 에어리어 밖에서 공격수에게 조심성 없는 태클을 했습니다. 이 파울이 상대의 명백한 득점 기회(DOGSO)를 저지했다면 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 플레이를 중단시키고 공격팀에게 직접 프리킥을 부여합니다. 태클이 ‘단지’ 조심성 없는 수준이었음에도 불구하고, 주심은 더 심한 반칙(페널티 에어리어 밖에서 발생한 모든 DOGSO 반칙은 퇴장임)을 처벌하므로 수비수를 퇴장(레드카드, RC)시킵니다. DOGSO 반칙의 경우 판정의 결정적 요인은 반칙의 (물리적) 심각성이 아니라 전술적인 영향입니다.",
+        key_point: "경기규칙 제12조 3항에 따라 페널티 에어리어 밖에서 발생한 DOGSO 반칙은 파울의 강도와 상관없이 무조건 퇴장입니다."
+    },
+    {
+        id: 52,
+        title: "페널티 에어리어 밖 의도적 핸드볼 SPA",
+        question_en: "A defender loses possession of the ball under pressure from an attacker (no foul) and then grabs the ball with their hand to stop a promising attack (SPA) outside their penalty area. What is the correct decision?",
+        answer_en: "The referee awards a direct free kick to the attacking team and cautions (yellow card) the defender for unsporting behaviour (SPA offence).",
+        question_ko: "수비수가 공격수의 압박(반칙 아님)으로 볼 소유권을 잃은 후, 자신의 페널티 에어리어 밖에서 유망한 공격(SPA)을 저지하기 위해 손으로 볼을 잡았습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 공격팀에게 직접 프리킥을 부여하고, 반스포츠적 행위(SPA 반칙)로 수비수에게 경고(옐로카드)를 줍니다.",
+        key_point: "경기규칙 제12조 3항에 따라 유망한 공격을 방해하거나 저지하기 위해 핸드볼을 한 경우 경고 대상입니다."
+    },
+    {
+        id: 53,
+        title: "공격수의 의도하지 않은 핸드볼 득점 상황",
+        question_en: "While players from both teams compete for the ball inside the penalty area, it accidentally touches an attacker’s hand/arm and then goes directly into the opponents’ goal. The attacker did not move their hand/arm towards the ball. What is the correct decision?",
+        answer_en: "Regardless of the position of the hand/arm, this is a handball offence because an attacker cannot score directly into the opponents’ goal with their hand/arm, even if accidental. The referee disallows the goal and awards a direct free kick to the defending team. The attacker is not cautioned (no yellow card) as the handball was accidental and there was no deliberate attempt to score using the hand/arm.",
+        question_ko: "양 팀 선수들이 페널티 에어리어 안에서 볼을 다투는 동안, 볼이 실수로 공격수의 손/팔에 맞고 곧바로 상대팀 골문 안으로 들어갔습니다. 공격수가 손/팔을 볼 쪽으로 움직이지는 않았습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "손/팔의 위치와 상관없이 이는 핸드볼 반칙입니다. 공격수는 비록 실수일지라도 손/팔을 이용해 상대 골문에 직접 득점할 수 없기 때문입니다. 주심은 득점을 취소하고 수비팀에게 직접 프리킥을 부여합니다. 핸드볼이 실수였고 손/팔을 사용하여 득점하려는 의도적인 시도가 없었으므로 공격수는 경고(옐로카드)를 받지 않습니다.",
+        key_point: "경기규칙 제12조 1항에 따라 비록 우연일지라도 공격자의 손/팔에 터치된 후 즉각적으로 득점하면 반칙이며, 재개는 직접 프리킥입니다."
+    },
+    {
+        id: 54,
+        title: "심한 반칙 플레이와 어드밴티지 미적용",
+        question_en: "A defender from Team A endangers the safety of an attacker from Team B while challenging for the ball in the middle of the field. The attacker falls, but their team-mate retains possession of the ball near the touchline, with no clear opportunity to score. What is the correct decision?",
+        answer_en: "The defender is guilty of ‘serious foul play’ which is a sending-off offence. In this situation, the referee stops play, awards a direct free kick to Team B and shows a red card to the offender. The referee should not apply advantage because Team B does not have a clear goal-scoring opportunity, and the attacker may be seriously injured and require medical attention.",
+        question_ko: "A팀 수비수가 필드 중앙에서 볼에 도전하며 B팀 공격수의 안전을 위태롭게 했습니다. 공격수는 넘어졌으나, 동료가 터치라인 근처에서 볼 소유권을 유지했으며 명확한 득점 기회는 없는 상황이었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "수비수는 퇴장성 반칙인 ‘심한 반칙 플레이’를 범했습니다. 이 상황에서 주심은 플레이를 중단시키고 B팀에게 직접 프리킥을 부여하며 반칙자에게 레드카드를 보여줍니다. B팀에게 명확한 득점 기회가 없고 공격수가 심각한 부상을 입어 치료가 필요할 수 있으므로 주심은 어드밴티지를 적용해서는 안 됩니다.",
+        key_point: "경기규칙 제12조 3항 및 제5조 3항에 따라 심한 반칙 플레이가 발생하면 즉각적인 득점 기회가 아닌 한 플레이를 중단시키고 퇴장 조치해야 합니다."
+    },
+    {
+        id: 55,
+        title: "페널티 에어리어 내 무모한 태클과 성급한 휘슬",
+        question_en: "An attacker takes a shot and is then recklessly tackled by a defender inside the penalty area. Even though the ball is heading towards the goal, the referee blows the whistle immediately after a foul, before the ball enters the goal. What is the correct decision?",
+        answer_en: "The ball was heading towards the goal, so the referee should have applied advantage. However, as the whistle stopped play before the ball entered the goal, a goal cannot be awarded. In this situation, play is restarted with a penalty kick and the defender is cautioned (yellow card) for unsporting behaviour (reckless tackle).",
+        question_ko: "공격수가 슛을 한 직후 페널티 에어리어 안에서 수비수로부터 무모한 태클을 당했습니다. 볼이 골문을 향하고 있었음에도 불구하고, 주심은 파울 직후 볼이 골문에 들어가기 전에 휘슬을 불었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "볼이 골문을 향하고 있었으므로 주심은 어드밴티지를 적용했어야 합니다. 그러나 볼이 들어가기 전에 휘슬로 플레이가 중단되었으므로 득점을 인정할 수 없습니다. 이 상황에서 플레이는 페널티킥으로 재개하며, 수비수는 반스포츠적 행위(무모한 태클)로 경고(옐로카드)를 받습니다.",
+        key_point: "경기규칙 제12조 3항 및 제5조 2항(주심의 결정)에 따라 휘슬이 울린 후의 상황은 인정되지 않으며, 발생한 반칙에 따라 재개 및 징계를 합니다."
+    },
+    {
+        id: 56,
+        title: "구역 경계에서의 셔츠 잡아당기기 DOGSO",
+        question_en: "A defender pulls an attacker’s shirt, preventing the opponent from reaching the ball and thereby denying an obvious goal-scoring opportunity (DOGSO). The contact begins outside the defender’s penalty area and continues into the penalty area. What is the correct decision?",
+        answer_en: "The referee applies advantage for the offence committed outside the area and awards a penalty kick for the pulling in the penalty area. The defender is sent off (red card) for DOGSO, as the offence was neither an attempt to play nor a challenge for the ball.",
+        question_ko: "수비수가 공격수의 셔츠를 잡아당겨 상대가 볼에 도달하는 것을 막았고, 이로써 명백한 득점 기회(DOGSO)가 저지되었습니다. 접촉은 수비수의 페널티 에어리어 밖에서 시작되어 안쪽까지 계속되었습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 페널티 에어리어 밖에서 시작된 반칙에 대해 어드밴티지를 적용하고, 안쪽까지 계속된 잡아당기기에 대해 페널티킥을 부여합니다. 수비수의 반칙이 볼을 플레이하려는 시도나 도전이 아니었으므로 DOGSO로 퇴장(레드카드) 조치합니다.",
+        key_point: "경기규칙 제12조 3항 및 관련 지침에 따라, 잡아당기기 반칙이 페널티 에어리어 안팎에 걸쳐 일어나면 안쪽에서의 반칙으로 간주하여 페널티킥을 주며, 볼에 대한 도전이 아니므로 퇴장시킵니다."
+    },
+    {
+        id: 57,
+        title: "페널티킥 선언 후 반칙자의 치료",
+        question_en: "The referee stops play and awards a penalty kick because a defender recklessly tackles an attacker inside the defender’s penalty area. The attacker is able to continue playing and remains on the field; however, the defender is injured and requires medical attention. What is the correct procedure?",
+        answer_en: "The referee cautions the defender (yellow card) and requires them to leave the field of play for treatment. The defender may only re-enter after play has restarted and cannot be on the field when the penalty kick is taken.",
+        question_ko: "주심이 수비수의 페널티 에어리어 안에서 발생한 무모한 태클에 대해 플레이를 중단시키고 페널티킥을 선언했습니다. 공격수는 계속 플레이가 가능하여 필드에 남았으나, 수비수는 부상을 입어 치료가 필요한 상황입니다. 올바른 절차는 무엇입니까?",
+        answer_ko: "주심은 수비수에게 경고(옐로카드)를 주고 치료를 위해 경기장을 떠나도록 지시합니다. 해당 수비수는 플레이가 재개된 후에만 다시 입장할 수 있으며, 페널티킥이 실시되는 동안에는 필드 위에 있을 수 없습니다.",
+        key_point: "경기규칙 제5조 3항 부상 선수 관련 규정에 따라, 경고/퇴장을 받은 반칙 선수는 경기장 내에서 신속한 치료를 받을 수 있는 예외(파울을 당한 선수인 경우)에 해당하지 않으므로 밖으로 나가야 합니다."
+    },
+    {
+        id: 58,
+        title: "신체 접촉을 동반한 진행 방해",
+        question_en: "A player passes the ball towards an attacker who then tries to get to the ball by running around an opponent. What is the correct decision if the defender moves into the attacker’s path and unfairly blocks the attacker’s movement with their body outside the penalty area?",
+        answer_en: "The referee stops play and awards a direct free kick for impeding the attacker with contact. In addition, if the offence: • is reckless or stops a promising attack – the defender is cautioned (yellow card) • is using excessive force or denies the attacker an obvious goal-scoring opportunity – the defender is sent off (red card)",
+        question_ko: "한 선수가 공격수에게 볼을 패스했고, 공격수는 상대를 돌아 뛰며 볼에 도달하려 합니다. 수비수가 공격수의 경로로 이동하여 페널티 에어리어 밖에서 자신의 몸으로 부당하게 공격수의 움직임을 막았다면 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 접촉을 동반한 공격수 방해(지연)에 대해 플레이를 중단시키고 직접 프리킥을 부여합니다. 추가적으로 만약 이 반칙이: • 무모하거나 유망한 공격을 저지했다면 수비수는 경고(옐로카드)를 받습니다. • 과도한 힘이 사용되었거나 명백한 득점 기회를 저지했다면 퇴장(레드카드) 조치합니다.",
+        key_point: "경기규칙 제12조 1항에 따라 접촉이 있는 방해 행위는 직접 프리킥 반칙이며, 제12조 3항에 따라 전술적 상황에 맞는 징계가 내려집니다."
+    },
+    {
+        id: 59,
+        title: "프리킥 위치 위반 및 재개 지연",
+        question_en: "After the referee has awarded a direct free kick against Team A, a Team B player moves the ball a few metres away from where the foul occurred to be closer to the opponents’ goal. Before the player takes the free kick, an opponent (Team A) runs towards the ball and kicks it away. What is the correct decision?",
+        answer_en: "The referee instructs Team B to take the free kick from the correct position. The opponent (Team A) is cautioned (yellow card) for delaying the restart of play.",
+        question_ko: "주심이 A팀에게 직접 프리킥을 선언한 후, B팀 선수가 상대 골문에 더 가깝게 하기 위해 파울이 발생한 지점에서 몇 미터 떨어진 곳으로 볼을 옮겼습니다. 이 선수가 프리킥을 하기 전에, 상대(A팀) 선수가 볼을 향해 달려와 볼을 멀리 차버렸습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 B팀에게 정확한 위치에서 프리킥을 실시하도록 지시합니다. 상대(A팀) 선수는 플레이 재개 지연으로 경고(옐로카드)를 받습니다.",
+        key_point: "경기규칙 제12조 3항에 따라 상대팀의 플레이 재개를 지연시키는 행위(볼을 차내는 행위 등)는 경고 대상입니다."
+    },
+    {
+        id: 60,
+        title: "퇴장 조치 후 심판에 대한 모욕적 언사",
+        question_en: "A player commits a second cautionable offence in the same match, so the referee shows a second yellow card and a red card to the offender. The player does not agree with the decision and uses offensive language towards the referee. What is the correct procedure?",
+        answer_en: "The player is sent off from the field of play and its surroundings. A second red card is not shown but the subsequent (verbal) offence must be included in the post-match report. Any additional sanction/suspension resulting from the offensive language will be decided by the appropriate disciplinary body.",
+        question_ko: "어떤 선수가 경기 중 두 번째 경고성 반칙을 범하여, 주심이 해당 선수에게 두 번째 옐로카드와 레드카드를 보여주었습니다. 해당 선수는 판정에 동의하지 않으며 주심에게 모욕적인 언사를 사용했습니다. 올바른 절차는 무엇입니까?",
+        answer_ko: "해당 선수는 경기장 및 그 주변에서 퇴장당합니다. 두 번째 레드카드를 보여주지는 않으나, 이어지는 (언어적) 반칙은 반드시 경기 후 보고서에 포함되어야 합니다. 모욕적 언사로 인한 추가적인 제재나 출전 정지는 관련 징계 기구에서 결정하게 됩니다.",
+        key_point: "경기규칙 제12조 3항 및 제5조 3항에 따라 이미 퇴장 조치된 선수에게는 카드를 다시 주지 않으나, 모든 추가적인 불법 행위는 보고되어야 합니다."
+    },
+    {
+        id: 61,
+        title: "홀딩 반칙과 이어지는 가격 행위",
+        question_en: "A defender shields the ball from an attacker when it is within playing distance and does not use their hands or arms to hold off the opponent. The attacker tries to gain possession of the ball and holds the defender. After the referee stops play, the defender deliberately strikes the attacker with their hand. What is the correct decision?",
+        answer_en: "The defender legally shielded the ball from the opponent, so the referee awards a direct free kick to the defender’s team as the holding offence occurred before the striking offence. The attacker may be cautioned (yellow card) for unsporting behaviour if the holding was considered blatant/provocative. The defender must be sent off (red card) for violent conduct.",
+        question_ko: "볼이 플레이 가능 거리 안에 있을 때 수비수가 손이나 팔을 사용하지 않고 공격수로부터 볼을 보호(실딩)했습니다. 공격수가 볼 소유권을 얻으려 시도하며 수비수를 잡았습니다. 주심이 플레이를 중단시킨 후, 수비수가 의도적으로 손으로 공격수를 가격했습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "수비수가 상대방으로부터 정당하게 볼을 보호했으므로, 가격 행위보다 홀딩 반칙이 먼저 발생했기 때문에 주심은 수비팀에게 직접 프리킥을 부여합니다. 홀딩이 노골적이거나 도발적이었다고 판단되면 공격수는 반스포츠적 행위로 경고(옐로카드)를 받을 수 있습니다. 수비수는 난폭한 행위로 반드시 퇴장(레드카드) 조치되어야 합니다.",
+        key_point: "경기규칙 제12조 1항(홀딩)과 4항(난폭한 행위)에 관한 것으로, 플레이 재개는 첫 번째 반칙에 따르되 이후 발생한 퇴장성 반칙은 반드시 징계합니다."
+    },
+    {
+        id: 62,
+        title: "페널티 에어리어 밖 조심성 없는 태클 DOGSO 후 득점",
+        question_en: "An attacker runs with the ball towards the opponents’ goal in a one-on-one situation. The goalkeeper runs out of their penalty area and commits a careless tackle, causing the attacker to fall and denying them an obvious goal-scoring opportunity (DOGSO). The referee allows play to continue because the attacker quickly gets up, wins the ball back, and then kicks the ball into the goal. What is the correct decision?",
+        answer_en: "The referee awards the goal. The goalkeeper is cautioned (yellow card) for unsporting behaviour and not sent off because playing the advantage restored the goal-scoring opportunity.",
+        question_ko: "공격수가 일대일 상황에서 상대 골문을 향해 볼을 가지고 달립니다. 골키퍼가 자신의 페널티 에어리어 밖으로 달려 나와 조심성 없는 태클을 범했고, 이로 인해 공격수가 넘어지며 명백한 득점 기회(DOGSO)가 저지되었습니다. 공격수가 빠르게 일어나 다시 볼을 차지한 뒤 골문 안으로 찼기 때문에 주심은 플레이를 계속하도록 허용했습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 득점을 인정합니다. 어드밴티지 적용을 통해 득점 기회가 복구되었으므로 골키퍼는 퇴장당하지 않고 반스포츠적 행위로 경고(옐로카드)를 받습니다.",
+        key_point: "경기규칙 제12조 3항에 따라 DOGSO 반칙 후 어드밴티지가 적용되어 득점이 되었다면, 해당 선수는 경고만 받습니다."
+    },
+    {
+        id: 63,
+        title: "골킥으로부터의 볼 연결과 SPA 반칙",
+        question_en: "A goalkeeper takes a goal kick and makes a long pass to an attacker (team-mate) who is in an offside position. The attacker controls the ball and is then fouled by a defender outside their penalty area (careless tackle which stops a promising attack, SPA). What is the correct decision?",
+        answer_en: "There is no offside offence if a player receives the ball directly from a goal kick, so the referee penalises the defender’s foul and awards a direct free kick for the attacker’s team. The defender is cautioned (yellow card) for unsporting behaviour (SPA offence).",
+        question_ko: "골키퍼가 골킥을 실시하여 오프사이드 위치에 있는 공격수(동료)에게 롱패스를 했습니다. 공격수가 볼을 컨트롤했으나 이어서 수비수가 페널티 에어리어 밖에서 파울(유망한 공격을 저지한 조심성 없는 태클, SPA)을 범했습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "골킥으로부터 직접 볼을 받은 경우에는 오프사이드 반칙이 아니므로, 주심은 수비수의 파울을 처벌하고 공격팀에게 직접 프리킥을 부여합니다. 수비수는 반스포츠적 행위(SPA 반칙)로 경고(옐로카드)를 받습니다.",
+        key_point: "경기규칙 제11조 3항에 따라 골킥으로부터 직접 볼을 받으면 오프사이드가 아니며, 이후 발생한 SPA 반칙은 제12조 3항에 따라 경고 대상입니다."
+    },
+    {
+        id: 64,
+        title: "의도적인 핸드볼 DOGSO 처벌",
+        question_en: "A player denies the opposing team an obvious goal-scoring opportunity by committing a deliberate handball offence. How is play restarted? What is the sanction?",
+        answer_en: "The referee awards a direct free kick or a penalty kick if the offence was committed within the offender’s penalty area. The offending player is sent off (red card, RC) wherever the offence occurred.",
+        question_ko: "어떤 선수가 의도적인 핸드볼 반칙을 범하여 상대팀의 명백한 득점 기회를 저지했습니다. 플레이는 어떻게 재개되며 징계는 무엇입니까?",
+        answer_ko: "반칙이 반칙자의 페널티 에어리어 안에서 발생했다면 주심은 페널티킥을, 그렇지 않다면 직접 프리킥을 부여합니다. 반칙을 범한 선수는 반칙이 어디에서 발생했든 상관없이 퇴장(레드카드, RC) 조치됩니다.",
+        key_point: "경기규칙 제12조 3항에 따라 의도적인 핸드볼로 DOGSO를 저지하면 장소에 관계없이 퇴장입니다."
+    },
+    {
+        id: 65,
+        title: "집단 충돌 시 반칙자 식별 불가 상황",
+        question_en: "After the referee has stopped play for a serious foul challenge, there is a mass confrontation on the field between both teams. One player is punched by an opposing player but the referee cannot identify the offender. May the senior team coach receive the sanction for this offence?",
+        answer_en: "No. The senior team coach can be sanctioned only for an offence committed by an ‘unidentified offender’ who is in/from the technical area (substitute, substituted player, sent-off player or another team official). If an offence is committed by a player who cannot be identified, the incident should be reported to the appropriate authorities after the match.",
+        question_ko: "주심이 심한 반칙 플레이로 플레이를 중단시킨 후, 경기장에서 양 팀 간의 집단 충돌이 발생했습니다. 한 선수가 상대 선수에게 주먹으로 가격당했으나 주심은 반칙자를 식별할 수 없었습니다. 그 팀의 지도자가 이 반칙에 대해 대신 처벌을 받을 수 있습니까?",
+        answer_ko: "아니요. 지도자는 기술 지역에 있거나 그곳 출신인 '식별되지 않은 반칙자'(교체 선수, 교체된 선수, 퇴장당한 선수 또는 다른 팀 임원)가 범한 반칙에 대해서만 처벌될 수 있습니다. 식별할 수 없는 출전 선수에 의해 반칙이 범해진 경우, 이 사건은 경기 후 관련 기관에 보고되어야 합니다.",
+        key_point: "경기규칙 제12조 3항에 따라 기술 지역 내 반칙자를 식별할 수 없을 때만 지도자가 대신 처벌받으며, 필드 위 선수 반칙은 별도의 보고 절차를 따릅니다."
+    },
+    {
+        id: 66,
+        title: "페널티 에어리어 밖 의도적 핸드볼 DOGSO와 어드밴티지",
+        question_en: "A defender (Team A) deliberately touches the ball with their hand/arm outside the penalty area to stop a pass towards an attacker (Team B). The handball offence denies the opponents an obvious goal-scoring opportunity, however, after that, another Team B player gains possession of the ball and runs one-on-one towards the goal. What is the correct decision?",
+        answer_en: "The referee plays the advantage and the defender is cautioned (yellow card) for unsporting behaviour at the next stoppage in play.",
+        question_ko: "A팀 수비수가 B팀 공격수에게 향하는 패스를 차단하기 위해 페널티 에어리어 밖에서 의도적으로 손/팔로 볼을 터치했습니다. 이 핸드볼 반칙은 상대의 명백한 득점 기회를 저지하는 것이었으나, 그 직후 다른 B팀 선수가 볼 소유권을 얻어 골문을 향해 일대일로 달려갔습니다. 올바른 판정은 무엇입니까?",
+        answer_ko: "주심은 어드밴티지를 적용하며, 수비수는 다음 플레이 중단 시에 반스포츠적 행위로 경고(옐로카드)를 받습니다.",
+        key_point: "경기규칙 제12조 3항에 따라 DOGSO 반칙 후 어드밴티지를 적용하여 공격이 계속되었다면, 퇴장 대신 경고를 주어야 합니다."
+    }
+];
+
+
+document.addEventListener('DOMContentLoaded', function() {
+    const grid = document.getElementById('qa-grid');
+
+    qaData.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'bg-slate-800 rounded-xl p-6 border border-cyan-500/20 shadow-lg hover:shadow-cyan-400/30 transition-shadow duration-300 flex flex-col';
+        card.innerHTML = `
+            <div class="flex-grow">
+                <h3 class="text-xl font-bold text-cyan-400 mb-4">
+                    <span class="bg-cyan-500/10 px-2 py-1 rounded-md text-cyan-300 mr-2">${item.id}</span>
+                    ${item.title} 📝
+                </h3>
+                
+                <div class="space-y-4 mb-4">
+                    <div>
+                        <p class="font-semibold text-gray-300 mb-2">🇬🇧 QUESTION</p>
+                        <p class="text-gray-400 text-sm italic">${item.question_en}</p>
+                    </div>
+                    <div>
+                        <p class="font-semibold text-gray-300 mb-2">🇰🇷 질문</p>
+                        <p class="text-gray-300 text-sm">${item.question_ko}</p>
+                    </div>
+                </div>
+
+                <div class="answer-content hidden mt-6 pt-4 border-t border-slate-700">
+                    <div class="space-y-4 mb-4">
+                        <div>
+                            <p class="font-semibold text-purple-300 mb-2">🇬🇧 ANSWER</p>
+                            <p class="text-gray-400 text-sm italic">${item.answer_en.replace(/•/g, '<br>•')}</p>
+                        </div>
+                        <div>
+                            <p class="font-semibold text-purple-300 mb-2">🇰🇷 정답</p>
+                            <p class="text-gray-300 text-sm">${item.answer_ko.replace(/•/g, '<br>•')}</p>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 p-4 bg-slate-900/50 border-l-4 border-amber-400 rounded-r-lg">
+                        <p class="font-bold text-amber-300 mb-1">💡 핵심포인트</p>
+                        <p class="text-sm text-amber-200">${item.key_point}</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-auto pt-4">
+                 <button class="toggle-answer-btn w-full bg-cyan-600 hover:bg-cyan-500 text-white font-bold py-2 px-4 rounded-lg transition-colors duration-300 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+                    정답 확인하기 👇
+                </button>
+            </div>
+        `;
+        grid.appendChild(card);
+    });
+
+    grid.addEventListener('click', function(e) {
+        if (e.target.classList.contains('toggle-answer-btn')) {
+            const button = e.target;
+            const card = button.closest('.bg-slate-800');
+            const answerContent = card.querySelector('.answer-content');
+
+            answerContent.classList.toggle('hidden');
+
+            if (answerContent.classList.contains('hidden')) {
+                button.innerHTML = '정답 확인하기 👇';
+                button.classList.remove('bg-purple-600', 'hover:bg-purple-500');
+                button.classList.add('bg-cyan-600', 'hover:bg-cyan-500');
+            } else {
+                button.innerHTML = '정답 숨기기 👆';
+                button.classList.remove('bg-cyan-600', 'hover:bg-cyan-500');
+                button.classList.add('bg-purple-600', 'hover:bg-purple-500');
+            }
+        }
+    });
+});
+</script>
+
+</body>
+</html>
